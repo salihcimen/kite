@@ -1,0 +1,32 @@
+# Changelog
+
+All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Encrypted connection on the local network for QR-paired phones; no PIN is sent.
+- Replay protection for requests over the relay and the local encrypted connection.
+- Allowlist of client endpoints the phone may call; store, loot and account settings are blocked.
+- Per-champion rune pages, per-role summoner spells (and ARAM), per-role ban lists.
+- Role filters and League client favorites in champion pickers.
+- English desktop app, installer and tray menu (follows the Windows language, can be changed in Settings).
+- Desktop settings for the relay address, "connect with a code" and local network discovery.
+- Desktop update check (shows a link when a newer release is on GitHub).
+- Automation notices on the phone in its own language.
+
+### Changed
+- Renamed from Rift Remote to Kite. Desktop settings and pairing carry over; phones need to pair again.
+- New default relay address: `kite-relay.kiteapp.workers.dev`.
+- League install folder is read from Riot's install metadata instead of fixed paths.
+- Unreadable config files are backed up instead of being silently reset.
+- New logo and icons.
+- Smaller Android app (about 2.5 MB, was 21 MB).
+- The bridge only starts PowerShell to look for League every 30 seconds while League is closed.
+
+### Removed
+- Auto accept delay setting.
+
+## [1.0.0] - 2026-12-21
+
+First version, released privately as Rift Remote.

@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build output
+apps/desktop/dist/
+apps/desktop/bridge/
+apps/mobile/.gradle/
+apps/mobile/build/
+apps/mobile/app/build/
+apps/mobile/.kotlin/
+*.apk
+*.aab
+*.exe
+
+# Local config and secrets (never commit)
+packages/bridge/config.json
+apps/mobile/local.properties
+apps/mobile/keystore.properties
+*.jks
+*.keystore
+.env
+.dev.vars
+
+# Runtime data
+packages/bridge/cache/
+*.log
+*.err
+
+# Tooling
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+.wrangler/
+.claude/
+
+# Logo drafts and working files (final files are in assets/brand)
+branding/
+video/
+
+# Personal working notes (Turkish checklist), not part of the project
+YAPILACAKLAR.md

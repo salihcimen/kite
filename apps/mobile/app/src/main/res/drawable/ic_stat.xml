@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification icon: the Kite mark as a single-color silhouette (branding/kite/mark-simple-white.svg) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="512" android:viewportHeight="512">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M288.09,76.9 L253.14,207.35 L122.69,172.4 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M394.16,245.14 L263.72,210.18 L298.67,79.74 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M117.84,182.43 L250.3,217.93 L192.87,432.26 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M203.45,435.1 L260.88,220.76 L393.35,256.26 Z" />
+</vector>

@@ -1,0 +1,20 @@
+{
+  "name": "kite",
+  "private": true,
+  "description": "Control the League of Legends client from your phone",
+  "license": "MIT",
+  "scripts": {
+    "setup": "npm ci && npm --prefix packages/bridge ci && npm --prefix apps/desktop ci",
+    "lint": "eslint .",
+    "test": "npm --prefix packages/bridge test",
+    "desktop": "npm --prefix apps/desktop start",
+    "desktop:mock": "npm --prefix apps/desktop run mock",
+    "bridge:mock": "npm --prefix packages/bridge run mock",
+    "dist:desktop": "npm --prefix apps/desktop run dist"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1"
+  }
+}

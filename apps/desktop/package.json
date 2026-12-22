@@ -1,0 +1,74 @@
+{
+  "name": "kite-desktop",
+  "productName": "Kite",
+  "version": "1.0.0",
+  "description": "Kite masaüstü uygulaması: LoL istemcisini telefondan yönet",
+  "main": "main.js",
+  "private": true,
+  "author": "Salih Çimen",
+  "scripts": {
+    "sync": "node scripts/sync-bridge.js",
+    "start": "npm run sync && electron .",
+    "mock": "npm run sync && electron . --mock",
+    "dist": "npm run sync && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "io.github.salihcimen.kite",
+    "productName": "Kite",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "bridge/**",
+      "build/icon.png",
+      "build/tray.png",
+      "build/tray@2x.png",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "legalTrademarks": "League of Legends and Riot Games are trademarks of Riot Games, Inc."
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kite",
+      "artifactName": "Kite-Setup-${version}.exe",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "installerLanguages": [
+        "en_US",
+        "tr_TR"
+      ],
+      "uninstallDisplayName": "Kite",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh",
+      "multiLanguageInstaller": true
+    },
+    "electronDist": "node_modules/electron/dist",
+    "asar": true,
+    "copyright": "© 2026 Salih Çimen"
+  },
+  "license": "MIT"
+}

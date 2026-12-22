@@ -1,0 +1,17 @@
+{
+  "name": "kite-bridge",
+  "version": "1.0.0",
+  "description": "PC köprüsü: LoL istemcisini (LCU) telefondaki Kite uygulamasına bağlar",
+  "main": "src/index.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js",
+    "mock": "node src/index.js --mock",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "license": "MIT"
+}

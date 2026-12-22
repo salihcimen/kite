@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Kite</title>
+  <defs></defs>
+  <path d="M325.73,70.35 L298.91,170.42 L198.84,143.61 Z" fill="#C8AA6E"/>
+  <path d="M407.1,199.41 L307.03,172.6 L333.84,72.53 Z" fill="#C8AA6E"/>
+  <path d="M195.12,151.31 L296.74,178.54 L252.68,342.96 Z" fill="#C8AA6E"/>
+  <path d="M260.8,345.13 L304.85,180.71 L406.47,207.94 Z" fill="#C8AA6E"/>
+  <path d="M254.98,350.61 C252.74,397.65 207.94,388.69 185.54,408.85 C163.14,429.01 134.02,446.93 104.9,440.21" fill="none" stroke="#C8AA6E" stroke-width="5.82" stroke-linecap="round"/>
+  <path d="M198.78,388.45 L196.43,401.41 L206.99,409.29 L209.35,396.32 Z" fill="#C8AA6E"/>
+  <path d="M134.9,429.34 L132.09,440.18 L140.56,447.52 L143.36,436.67 Z" fill="#C8AA6E"/>
+</svg>

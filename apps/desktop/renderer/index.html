@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: http://127.0.0.1:*; media-src http://127.0.0.1:*; font-src 'self' http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Kite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="booting">
+  <div id="frame"></div>
+
+  <!-- ============================================================ TOP BAR -->
+  <header id="top">
+    <div class="drag"></div>
+    <div id="brand">
+      <button id="logo" class="logo" data-go="home" aria-label="Ana sayfa">
+        <svg viewBox="0 0 64 64"><defs>
+          <linearGradient id="lg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0E6D2"/><stop offset=".45" stop-color="#C8AA6E"/><stop offset="1" stop-color="#785A28"/></linearGradient></defs>
+          <circle cx="32" cy="32" r="29" fill="#010A13" stroke="url(#lg-gold)" stroke-width="3"/>
+          <circle cx="32" cy="32" r="23.5" fill="none" stroke="#463714" stroke-width="1.2"/>
+          <image href="logo.svg" x="4" y="5" width="56" height="56"/>
+        </svg>
+      </button>
+      <button id="homeBtn" class="play" data-go="home" data-sfx="play">
+        <span class="play-frame"></span><span class="play-glow"></span><span class="play-sheen"></span>
+        <span class="play-label">ANA SAYFA</span>
+      </button>
+    </div>
+
+    <nav id="nav">
+      <span id="navPointer"></span>
+      <button data-go="phone">CİHAZLAR</button>
+      <button data-modal="settings" class="navmodal">AYARLAR</button>
+    </nav>
+
+    <div id="topStats">
+      <div class="pill" id="pillPhones" title="Bağlı telefonlar">
+        <svg viewBox="0 0 24 24" class="pi"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg>
+        <b id="phoneCount">0</b>
+      </div>
+      <div class="pill" id="pillNet" title="İnternet bağlantısı">
+        <svg viewBox="0 0 24 24" class="pi"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/></svg>
+        <b id="netState">—</b>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================ SIDE PANEL (the client's social panel) -->
+  <aside id="side">
+    <div id="me">
+      <div id="meIcon">
+        <svg class="ghost" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#0A1428"/><circle cx="23" cy="18" r="7.5" fill="#1E2328"/><path d="M8.5 39c2.4-7.3 8-11 14.5-11s12.1 3.7 14.5 11" fill="#1E2328"/></svg>
+        <img id="sumIcon" alt="">
+        <svg class="ring" viewBox="0 0 80 80"><defs><linearGradient id="ring-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0AC8B9"/><stop offset="1" stop-color="#005A82"/></linearGradient></defs>
+          <circle cx="40" cy="40" r="36" fill="none" stroke="#463714" stroke-width="3"/>
+          <circle id="xpRing" cx="40" cy="40" r="36" fill="none" stroke="url(#ring-g)" stroke-width="3" stroke-dasharray="226" stroke-dashoffset="226" transform="rotate(-90 40 40)"/>
+          <circle cx="40" cy="40" r="32.5" fill="none" stroke="#C8AA6E" stroke-width="1.2"/>
+        </svg>
+        <span class="lvl" id="sumLvl">–</span>
+      </div>
+      <div class="who">
+        <div class="name" id="sumName">KITE</div>
+        <div class="status" id="sumStatus"><i></i><span>Başlatılıyor</span></div>
+      </div>
+      <div id="winctl">
+        <button data-modal="help" data-sfx="small" title="Yardım"><svg viewBox="0 0 12 12"><path d="M4.2 4.3a1.9 1.9 0 113 1.5c-.8.5-1.2.9-1.2 1.7M6 9.6v.1"/></svg></button>
+        <button data-w="min" title="Küçült"><svg viewBox="0 0 12 12"><path d="M2.5 8.5h7"/></svg></button>
+        <button data-w="close" title="Kapat"><svg viewBox="0 0 12 12"><path d="M2.8 2.8l6.4 6.4M9.2 2.8L2.8 9.2"/></svg></button>
+      </div>
+    </div>
+
+    <div id="sideHead">
+      <span>BAĞLANTILAR</span>
+      <button data-go="phone" data-sfx="small" title="Telefon bağla"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5"/><rect x="14" y="3.5" width="6.5" height="6.5"/><rect x="3.5" y="14" width="6.5" height="6.5"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 18.5v2M18.5 14h2"/></svg></button>
+    </div>
+    <div id="sideList"></div>
+
+  </aside>
+
+  <!-- ============================================================ CONTENT -->
+  <main id="main">
+    <div id="backdrop"><div class="bd-img" id="bdA"></div><div class="bd-img" id="bdB"></div><div class="bd-shade"></div></div>
+
+    <!-- HOME -->
+    <section class="page" data-page="home">
+      <aside class="today" id="today">
+        <div class="td-head"><span>BUGÜN</span><small id="tdDate"></small></div>
+        <div class="td-score" id="tdScore">
+          <div class="td-wl"><b class="w" id="tdW">0</b><i>G</i><b class="l" id="tdL">0</b><i>M</i></div>
+          <div class="td-lp" id="tdLp"></div>
+        </div>
+        <div class="td-bar"><span id="tdBar"></span></div>
+        <div class="td-list" id="tdList"></div>
+      </aside>
+
+      <div class="welcome" id="welcome">
+        <div class="hero-art"><div class="ha" id="heroA"></div><div class="ha" id="heroB"></div></div>
+        <div class="hero-vig"></div>
+        <div class="wl-body">
+          <div class="hero-eyebrow">HOŞ GELDİN</div>
+          <h1>Başlamak için iki adım</h1>
+          <div class="wl-steps">
+            <div class="wl-card" id="wlClient">
+              <div class="wl-num"><span>1</span></div>
+              <div class="wl-ico"></div>
+              <b>League of Legends'ı aç</b>
+              <span class="wl-txt" id="wlClientTxt">İstemci açılınca kendiliğinden bağlanırım.</span>
+              <button class="btn-gold" id="heroCta" data-sfx="gold">İSTEMCİYİ AÇ</button>
+              <div class="wl-done">BAĞLANDI</div>
+            </div>
+            <div class="wl-card" id="wlPhone">
+              <div class="wl-num"><span>2</span></div>
+              <div class="wl-qr"><img id="wlQr" alt=""></div>
+              <b>Telefonunu bağla</b>
+              <span class="wl-txt">Telefondaki uygulamada <em>QR KODU OKUT</em>'a dokun ve bu kodu okut.</span>
+              <button class="btn-link" id="wlSkip" data-sfx="small">Telefonsuz devam et</button>
+              <div class="wl-done">BAĞLANDI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-auto" id="homeAuto">
+        <div class="ha-head">
+          <div>
+            <div class="hero-eyebrow" id="heroEyebrow">ANA EKRAN</div>
+            <h1 id="heroTitle">İstemci hazır</h1>
+            <p id="heroSub"></p>
+          </div>
+          <div class="ha-count"><b id="autoCount">0/4</b><span>OTOMASYON AÇIK</span></div>
+        </div>
+        <div class="cards">
+          <section class="card strip" id="cardAccept">
+            <header class="card-h"><span class="card-ico m"><i data-mask-fe="lol-clash/assets/images/buttons/icon-checkmark.png"></i></span><div class="card-t"><h3>Otomatik Kabul</h3></div><label class="tgl"><input type="checkbox" id="autoAccept"><i></i></label></header>
+          </section>
+          <div class="crow">
+            <section class="card" id="cardBan">
+              <header class="card-h"><span class="card-ico"><img data-fe="lol-champ-select/images/ban-showcase/icon-ban-red.png" alt=""></span><div class="card-t"><h3>Otomatik Yasaklama</h3></div><label class="tgl"><input type="checkbox" id="banOn"><i></i></label></header>
+              <div class="card-b">
+                <div class="card-row">
+                  <span class="row-l" id="banLbl">TÜM ROLLER</span>
+                  <nav class="roleicons bantabs withfill"><button data-role="ALL" title="Tüm roller" data-name="TÜM ROLLER" data-sfx="small" class="fill"><svg viewBox="0 0 34 34"><rect class="a" x="6" y="6" width="9" height="9"/><rect class="b" x="19" y="6" width="9" height="9"/><rect class="b" x="6" y="19" width="9" height="9"/><rect class="a" x="19" y="19" width="9" height="9"/></svg></button><button data-role="TOP" title="Üst" data-name="ÜST" data-sfx="small"><svg viewBox="0 0 34 34"><path d="M4 4l.003 24.045L9 23V9h14l5.045-4.997z" class="a"/><path class="b" d="M21,14H14v7h7V14Zm5-3V26L11.014,26l-4,4H30V7.016Z"/></svg></button><button data-role="JUNGLE" title="Orman" data-name="ORMAN" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M25,3c-2.128,3.3-5.147,6.851-6.966,11.469A42.373,42.373,0,0,1,20,20a27.7,27.7,0,0,1,1-3C21,12.023,22.856,8.277,25,3ZM13,20c-1.488-4.487-4.76-6.966-9-9,3.868,3.136,4.422,7.52,5,12l3.743,3.312C14.215,27.917,16.527,30.451,17,31c4.555-9.445-3.366-20.8-8-28C11.670,9.573,13.717,13.342,13,20Zm8,5a15.271,15.271,0,0,1,0,2l4-4c0.578-4.480,1.132-8.864,5-12C24.712,13.537,22.134,18.854,21,25Z"/></svg></button><button data-role="MIDDLE" title="Orta" data-name="ORTA" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M25 4L4 25v5h5L30 9V4z"/><path class="b" d="M30,12.968l-4.008,4L26,26H17l-4,4H30ZM16.979,8L21,4H4V20.977L8,17,8,8h8.981Z"/></svg></button><button data-role="BOTTOM" title="Alt" data-name="ALT" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M29.997 5.955L25 11v14H11l-5.045 4.997L30 30z"/><path class="b" d="M13,20h7V13H13v7ZM4,4V26.984l3.955-4L8,8,22.986,8l4-4H4Z"/></svg></button><button data-role="UTILITY" title="Destek" data-name="DESTEK" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M26,13c3.535,0,8-4,8-4H23l-3,3,2,7,5-2-3-4h2ZM22,5L20.827,3H13.062L12,5l5,6Zm-5,9-1-1L13,28l4,3,4-3L18,13ZM11,9H0s4.465,4,8,4h2L7,17l5,2,2-7Z"/></svg></button></nav>
+                </div>
+                <div class="clist slots" id="banList" data-list="ban"></div>
+              </div>
+            </section>
+            <section class="card" id="cardPick">
+              <header class="card-h"><span class="card-ico"><img data-fe="lol-champ-select/images/config/icon-lock-small-noframe.png" alt=""></span><div class="card-t"><h3>Otomatik Seçim</h3></div><label class="tgl"><input type="checkbox" id="pickOn"><i></i></label></header>
+              <div class="card-b">
+                <div class="card-row">
+                  <span class="row-l">ROLÜN</span>
+                  <nav class="roleicons " id="roleTabs"><button data-role="TOP" class="active" title="Üst" data-name="ÜST" data-sfx="small"><svg viewBox="0 0 34 34"><path d="M4 4l.003 24.045L9 23V9h14l5.045-4.997z" class="a"/><path class="b" d="M21,14H14v7h7V14Zm5-3V26L11.014,26l-4,4H30V7.016Z"/></svg></button><button data-role="JUNGLE" title="Orman" data-name="ORMAN" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M25,3c-2.128,3.3-5.147,6.851-6.966,11.469A42.373,42.373,0,0,1,20,20a27.7,27.7,0,0,1,1-3C21,12.023,22.856,8.277,25,3ZM13,20c-1.488-4.487-4.76-6.966-9-9,3.868,3.136,4.422,7.52,5,12l3.743,3.312C14.215,27.917,16.527,30.451,17,31c4.555-9.445-3.366-20.8-8-28C11.670,9.573,13.717,13.342,13,20Zm8,5a15.271,15.271,0,0,1,0,2l4-4c0.578-4.480,1.132-8.864,5-12C24.712,13.537,22.134,18.854,21,25Z"/></svg></button><button data-role="MIDDLE" title="Orta" data-name="ORTA" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M25 4L4 25v5h5L30 9V4z"/><path class="b" d="M30,12.968l-4.008,4L26,26H17l-4,4H30ZM16.979,8L21,4H4V20.977L8,17,8,8h8.981Z"/></svg></button><button data-role="BOTTOM" title="Alt" data-name="ALT" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M29.997 5.955L25 11v14H11l-5.045 4.997L30 30z"/><path class="b" d="M13,20h7V13H13v7ZM4,4V26.984l3.955-4L8,8,22.986,8l4-4H4Z"/></svg></button><button data-role="UTILITY" title="Destek" data-name="DESTEK" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M26,13c3.535,0,8-4,8-4H23l-3,3,2,7,5-2-3-4h2ZM22,5L20.827,3H13.062L12,5l5,6Zm-5,9-1-1L13,28l4,3,4-3L18,13ZM11,9H0s4.465,4,8,4h2L7,17l5,2,2-7Z"/></svg></button></nav>
+                </div>
+                <div class="clist slots" id="pickList" data-list="pick"></div>
+                <div class="slider mini" id="graceBox">
+                  <div class="sl-head"><span>Kilitlemeden önce bekle</span><b id="graceVal">4 sn</b></div>
+                  <input type="range" id="grace" min="0" max="10000" step="500">
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="crow">
+            <section class="card" id="cardRunes">
+              <header class="card-h"><span class="card-ico m"><i data-mask-ga="perk-images/styles/runesicon.png"></i></span><div class="card-t"><h3>Rünler</h3></div><label class="tgl"><input type="checkbox" id="runesOn"><i></i></label></header>
+              <div class="card-b">
+                <div class="seg" id="runeMode"><button data-mode="recommended" data-sfx="small">ÖNERİLEN</button><button data-mode="custom" data-sfx="small">ŞAMPİYONA ÖZEL</button><span class="seg-ind"></span></div>
+                <p class="seg-note" id="runeNote"></p>
+                <div class="clist slots runelist" id="runeList"></div>
+              </div>
+            </section>
+            <section class="card" id="cardSpells">
+              <header class="card-h"><span class="card-ico m"><i data-mask-fe="lol-collections/perks/images/rune-recommender/summoner-spell-icon.png"></i></span><div class="card-t"><h3>Sihirdar Büyüleri</h3></div><label class="tgl"><input type="checkbox" id="spellsOn"><i></i></label></header>
+              <div class="card-b">
+                <div class="seg" id="spellMode"><button data-mode="recommended" data-sfx="small">ÖNERİLEN</button><button data-mode="custom" data-sfx="small">KENDİ SEÇİMİM</button><span class="seg-ind"></span></div>
+                <p class="seg-note" id="spellNote"></p>
+                <div class="custom" id="spellCustom">
+                  <div class="card-row"><nav class="roleicons" id="spellTabs"><button data-role="TOP" class="active" title="Üst" data-name="ÜST" data-sfx="small"><svg viewBox="0 0 34 34"><path d="M4 4l.003 24.045L9 23V9h14l5.045-4.997z" class="a"/><path class="b" d="M21,14H14v7h7V14Zm5-3V26L11.014,26l-4,4H30V7.016Z"/></svg></button><button data-role="JUNGLE" title="Orman" data-name="ORMAN" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M25,3c-2.128,3.3-5.147,6.851-6.966,11.469A42.373,42.373,0,0,1,20,20a27.7,27.7,0,0,1,1-3C21,12.023,22.856,8.277,25,3ZM13,20c-1.488-4.487-4.76-6.966-9-9,3.868,3.136,4.422,7.52,5,12l3.743,3.312C14.215,27.917,16.527,30.451,17,31c4.555-9.445-3.366-20.8-8-28C11.670,9.573,13.717,13.342,13,20Zm8,5a15.271,15.271,0,0,1,0,2l4-4c0.578-4.480,1.132-8.864,5-12C24.712,13.537,22.134,18.854,21,25Z"/></svg></button><button data-role="MIDDLE" title="Orta" data-name="ORTA" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M25 4L4 25v5h5L30 9V4z"/><path class="b" d="M30,12.968l-4.008,4L26,26H17l-4,4H30ZM16.979,8L21,4H4V20.977L8,17,8,8h8.981Z"/></svg></button><button data-role="BOTTOM" title="Alt" data-name="ALT" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M29.997 5.955L25 11v14H11l-5.045 4.997L30 30z"/><path class="b" d="M13,20h7V13H13v7ZM4,4V26.984l3.955-4L8,8,22.986,8l4-4H4Z"/></svg></button><button data-role="UTILITY" title="Destek" data-name="DESTEK" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M26,13c3.535,0,8-4,8-4H23l-3,3,2,7,5-2-3-4h2ZM22,5L20.827,3H13.062L12,5l5,6Zm-5,9-1-1L13,28l4,3,4-3L18,13ZM11,9H0s4.465,4,8,4h2L7,17l5,2,2-7Z"/></svg></button><button data-role="ARAM" title="ARAM" data-name="ARAM" class="txt" data-sfx="small">ARAM</button></nav></div>
+                  <div class="spair">
+                    <button class="sslot" data-slot="0" data-sfx="small"><img alt=""><kbd>D</kbd></button>
+                    <button class="sslot" data-slot="1" data-sfx="small"><img alt=""><kbd>F</kbd></button>
+                  </div>
+                  <div class="sgrid" id="spellGrid"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELEFON -->
+    <section class="page" data-page="phone">
+      <div class="pg-pad phone-grid">
+        <div class="phone-left">
+          <div class="h-title">TELEFONU BAĞLA</div>
+          <div class="h-sub">Telefonundan oyunu yönet: lobi, maç kabulü, şampiyon seçimi, rünler ve sohbet.</div>
+          <div class="qr-frame">
+            <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+            <img id="qrImg" alt="Eşleşme kodu">
+            <div class="qr-scan"></div>
+          </div>
+        </div>
+        <div class="phone-right">
+          <div class="sec-t">NASIL BAĞLANIR?</div>
+          <ol class="diamonds">
+            <li><b>Kite'ı telefona kur</b><span>Uygulamayı aç; ilk ekranda eşleştirme seçenekleri çıkar.</span></li>
+            <li><b>QR İLE EŞLEŞTİR'e dokun</b><span>Soldaki kodu okut. Bir kez yeterli; sonra kendiliğinden bağlanır.</span></li>
+            <li><b>Her yerden kullan</b><span>Aynı Wi‑Fi'de doğrudan, farklı ağda şifreli internet bağlantısıyla çalışır.</span></li>
+          </ol>
+          <div class="sec-t">BAĞLI TELEFONLAR</div>
+          <div class="devices" id="devices"></div>
+          <div class="btn-row">
+            <button class="btn-gold" id="btnNewPin" data-sfx="gold">YENİ KOD OLUŞTUR</button>
+            <button class="btn-link" id="btnAdv" data-sfx="small">Elle bağlantı bilgileri</button>
+          </div>
+          <div class="adv" id="adv">
+            <div class="kv"><span>Bilgisayar</span><b id="pcName">—</b></div>
+            <div class="kv"><span>Yerel adres</span><b id="lanAddr">—</b></div>
+            <div class="kv"><span>PIN</span><b id="pinVal">—</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================ PENCERELER -->
+  <div id="modalLayer">
+    <div class="modal" data-modal="settings">
+      <div class="m-head"><span class="crumb">KITE</span><span class="slash">/</span><span id="mCrumb">GENEL</span></div>
+      <div class="m-body">
+        <div class="m-menu">
+          <div class="mm-cap">Uygulama</div>
+          <button data-cat="general" class="active">GENEL</button>
+          <button data-cat="conn">BAĞLANTI</button>
+          <button data-cat="sound">SES</button>
+          <div class="mm-cap">Destek</div>
+          <button data-cat="about">HAKKINDA</button>
+        </div>
+        <div class="m-content">
+          <div class="cat" data-cat="general">
+            <div class="sec-t">BAŞLANGIÇ</div>
+            <label class="chk"><input type="checkbox" id="openAtLogin"><i></i><span>Windows açılınca Kite'ı başlat</span></label>
+            <div class="note gold">Arka planda, sistem tepsisinde sessizce başlar</div>
+            <label class="chk"><input type="checkbox" id="closeToTray"><i></i><span>Kapatınca sistem tepsisine küçült</span></label>
+            <div class="note gold">Pencere kapansa da telefon bağlantısı sürer</div>
+            <label class="chk"><input type="checkbox" id="minInGame"><i></i><span>Oyun başlayınca küçült</span></label>
+            <div class="note gold">Maç süresince pencere görev çubuğunda bekler</div>
+            <div class="sec-t">PENCERE BOYUTU</div>
+            <label class="chk radio"><input type="radio" name="winSize" value="1280x720"><i></i><span>1280 × 720</span></label>
+            <label class="chk radio"><input type="radio" name="winSize" value="1600x900"><i></i><span>1600 × 900</span></label>
+            <div class="note gold">Arayüz aynı kalır, yalnızca ölçeklenir</div>
+            <div class="sec-t">DİL</div>
+            <label class="chk radio"><input type="radio" name="lang" value="auto"><i></i><span>Sistem dili</span></label>
+            <label class="chk radio"><input type="radio" name="lang" value="tr"><i></i><span>Türkçe</span></label>
+            <label class="chk radio"><input type="radio" name="lang" value="en"><i></i><span>English</span></label>
+            <div class="note gold">Değişince pencere yeniden yüklenir</div>
+          </div>
+          <div class="cat" data-cat="conn">
+            <div class="sec-t">İNTERNET</div>
+            <label class="chk"><input type="checkbox" id="relayOn"><i></i><span>Farklı ağlardan bağlantıya izin ver</span></label>
+            <div class="note gold">Telefon başka bir ağdayken uçtan uca şifreli bağlantıyla erişir</div>
+            <div class="txt-field" id="relayHostBox">
+              <span>Aktarıcı adresi</span>
+              <input type="text" id="relayHost" spellcheck="false" autocomplete="off">
+              <div class="note">Kendi aktarıcını kurduysan adresini yaz; boş bırakırsan varsayılan kullanılır. Değişince telefonlar yeni kodu okutmalı.</div>
+            </div>
+            <div class="sec-t">YEREL AĞ</div>
+            <label class="chk"><input type="checkbox" id="pinOn"><i></i><span>Kodla bağlanmaya izin ver</span></label>
+            <div class="note gold">QR okutamayan telefonlar için 6 haneli kod. Şifresizdir; ortak ağlarda kapat</div>
+            <label class="chk"><input type="checkbox" id="discoveryOn"><i></i><span>Yerel ağda görünür ol</span></label>
+            <div class="note gold">Telefonlar bilgisayarı ağda kendiliğinden bulur</div>
+            <div class="sec-t">EŞLEŞME</div>
+            <div class="note">Eşleşmeyi sıfırlarsan daha önce bağlanan telefonlar yeni kodu okutmak zorunda kalır.</div>
+            <button class="btn-gold small" id="btnReset" data-sfx="gold">EŞLEŞMEYİ SIFIRLA</button>
+          </div>
+          <div class="cat" data-cat="sound">
+            <div class="sec-t">ARAYÜZ SESLERİ</div>
+            <label class="chk"><input type="checkbox" id="soundOn"><i></i><span>Arayüz seslerini çal</span></label>
+            <div class="note gold">Sesler bilgisayarındaki League of Legends kurulumundan okunur</div>
+            <div class="slider" id="volBox">
+              <div class="sl-head"><span>Ses düzeyi</span><b id="volVal">60</b></div>
+              <input type="range" id="volume" min="0" max="100" step="1">
+            </div>
+          </div>
+          <div class="cat" data-cat="about">
+            <div class="sec-t">KITE</div>
+            <div class="kv"><span>Sürüm</span><b id="verAbout">—</b></div>
+            <div class="kv" id="updRow" hidden><span>Yeni sürüm</span><b><a href="#" id="updLink"></a></b></div>
+            <div class="kv"><span>Şifreleme</span><b>AES‑256‑GCM, uçtan uca</b></div>
+            <div class="sec-t">SORUN GİDERME</div>
+            <div class="note">Bir sorun yaşarsan kayıt dosyasını destek talebine ekleyebilirsin.</div>
+            <div class="btn-row">
+              <button class="btn-gold small" id="btnLogs" data-sfx="gold">KAYITLARI AÇ</button>
+              <button class="btn-gold small" id="btnData" data-sfx="gold">VERİ KLASÖRÜ</button>
+            </div>
+            <div class="legal">Kite, Riot Games tarafından onaylanmamıştır ve Riot Games'in ya da League of Legends'ın yapımında veya yönetiminde yer alan kişilerin görüşlerini yansıtmaz. League of Legends ve Riot Games, Riot Games, Inc.'in ticari markalarıdır.</div>
+          </div>
+        </div>
+      </div>
+      <button class="m-done" data-close data-sfx="gold"><span>TAMAM</span></button>
+    </div>
+
+    <div class="modal picker" data-modal="picker">
+      <div class="m-head"><span id="pkTitle">ŞAMPİYON EKLE</span></div>
+      <div class="pk-bar">
+        <nav class="roleicons pk-roles" id="pkRoles"><button data-role="ALL" class="txt active" data-sfx="small">TÜMÜ</button><button data-role="TOP" title="Üst" data-name="ÜST" data-sfx="small"><svg viewBox="0 0 34 34"><path d="M4 4l.003 24.045L9 23V9h14l5.045-4.997z" class="a"/><path class="b" d="M21,14H14v7h7V14Zm5-3V26L11.014,26l-4,4H30V7.016Z"/></svg></button><button data-role="JUNGLE" title="Orman" data-name="ORMAN" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M25,3c-2.128,3.3-5.147,6.851-6.966,11.469A42.373,42.373,0,0,1,20,20a27.7,27.7,0,0,1,1-3C21,12.023,22.856,8.277,25,3ZM13,20c-1.488-4.487-4.76-6.966-9-9,3.868,3.136,4.422,7.52,5,12l3.743,3.312C14.215,27.917,16.527,30.451,17,31c4.555-9.445-3.366-20.8-8-28C11.670,9.573,13.717,13.342,13,20Zm8,5a15.271,15.271,0,0,1,0,2l4-4c0.578-4.480,1.132-8.864,5-12C24.712,13.537,22.134,18.854,21,25Z"/></svg></button><button data-role="MIDDLE" title="Orta" data-name="ORTA" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M25 4L4 25v5h5L30 9V4z"/><path class="b" d="M30,12.968l-4.008,4L26,26H17l-4,4H30ZM16.979,8L21,4H4V20.977L8,17,8,8h8.981Z"/></svg></button><button data-role="BOTTOM" title="Alt" data-name="ALT" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M29.997 5.955L25 11v14H11l-5.045 4.997L30 30z"/><path class="b" d="M13,20h7V13H13v7ZM4,4V26.984l3.955-4L8,8,22.986,8l4-4H4Z"/></svg></button><button data-role="UTILITY" title="Destek" data-name="DESTEK" data-sfx="small"><svg viewBox="0 0 34 34"><path class="a" d="M26,13c3.535,0,8-4,8-4H23l-3,3,2,7,5-2-3-4h2ZM22,5L20.827,3H13.062L12,5l5,6Zm-5,9-1-1L13,28l4,3,4-3L18,13ZM11,9H0s4.465,4,8,4h2L7,17l5,2,2-7Z"/></svg></button></nav>
+        <button class="pk-fav" id="pkFav" title="Favoriler" data-sfx="small"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg></button>
+        <div class="pk-search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input id="pkQ" placeholder="Şampiyon ara" spellcheck="false" autocomplete="off"></div>
+      </div>
+      <div class="pk-grid" id="pkGrid"></div>
+      <button class="m-done" data-close data-sfx="gold"><span>KAPAT</span></button>
+    </div>
+
+    <div class="modal runeed" data-modal="runes">
+      <div class="m-head"><img id="reChamp" alt=""><span id="reTitle">RÜN SAYFASI</span></div>
+      <div class="re-body" id="reBody"></div>
+      <div class="m-actions">
+        <button class="btn-gold" id="reSave" data-sfx="gold">KAYDET</button>
+        <button class="btn-gold ghost" id="reDel" data-sfx="gold">SİL</button>
+        <button class="btn-gold ghost" data-close data-sfx="gold">VAZGEÇ</button>
+      </div>
+    </div>
+
+    <div class="modal small" data-modal="help">
+      <div class="m-head"><span id="helpTitle">NASIL KULLANILIR?</span></div>
+      <div class="m-body single">
+        <ol class="diamonds">
+          <li><b>League of Legends'ı aç</b><span>Kite istemciyi kendiliğinden bulur ve bağlanır.</span></li>
+          <li><b>Telefonu eşleştir</b><span>Ana sayfadaki ya da TELEFON sekmesindeki kodu telefondaki uygulamayla okut.</span></li>
+          <li><b>Telefondan oyna</b><span>Lobi kur, maçı kabul et, şampiyonunu seç; bilgisayar başında olmana gerek yok.</span></li>
+          <li><b>Otomasyonu ayarla</b><span>Ana sayfadan kabul, yasaklama ve seçimi senin yerine yapmasını sağla.</span></li>
+        </ol>
+      </div>
+      <button class="m-done" data-close data-sfx="gold"><span>TAMAM</span></button>
+    </div>
+
+    <div class="modal small" data-modal="confirm">
+      <div class="m-head"><span id="cfTitle">EMİN MİSİN?</span></div>
+      <div class="m-body single"><p id="cfText"></p></div>
+      <div class="m-actions">
+        <button class="btn-gold" id="cfYes" data-sfx="gold">ONAYLA</button>
+        <button class="btn-gold ghost" data-close data-sfx="gold">VAZGEÇ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

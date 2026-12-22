@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest an idea
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe the situation and what you'd want Kite to do.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything else?
+      description: How you handle it today, screenshots, similar tools.
+  - type: checkboxes
+    id: policy
+    attributes:
+      label: Riot policy
+      options:
+        - label: This doesn't reveal hidden information or play the game for me (see CONTRIBUTING.md).
+          required: true

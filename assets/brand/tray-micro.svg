@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Kite</title>
+  <defs><linearGradient id="ktl" gradientUnits="userSpaceOnUse" x1="160" y1="0" x2="80" y2="88"><stop offset="0" stop-color="#FBF4E4"/><stop offset="1" stop-color="#EAD7A9"/></linearGradient><linearGradient id="ktr" gradientUnits="userSpaceOnUse" x1="160" y1="0" x2="224" y2="128"><stop offset="0" stop-color="#D8B572"/><stop offset="1" stop-color="#B08A45"/></linearGradient><linearGradient id="kbl" gradientUnits="userSpaceOnUse" x1="32" y1="80" x2="80" y2="256"><stop offset="0" stop-color="#C29E5E"/><stop offset="1" stop-color="#6E5222"/></linearGradient><linearGradient id="kbr" gradientUnits="userSpaceOnUse" x1="128" y1="96" x2="80" y2="256"><stop offset="0" stop-color="#7DF9EE"/><stop offset="0.42" stop-color="#0AC8B9"/><stop offset="1" stop-color="#05706B"/></linearGradient><clipPath id="kctl"><path d="M160,0 L128,96 L32,80 Z"/></clipPath><clipPath id="kctr"><path d="M224,128 L128,96 L160,0 Z"/></clipPath></defs>
+  <path d="M160,0 L224,128 L80,256 L32,80 Z" fill="#A8864A"/>
+  <path d="M160,0 L128,96 L32,80 Z" fill="url(#ktl)"/>
+  <path d="M224,128 L128,96 L160,0 Z" fill="url(#ktr)"/>
+  <path d="M32,80 L128,96 L80,256 Z" fill="url(#kbl)"/>
+  <path d="M80,256 L128,96 L224,128 Z" fill="url(#kbr)"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Kite</title>
+  <defs><linearGradient id="ktl" gradientUnits="userSpaceOnUse" x1="150.98" y1="23.8" x2="88.67" y2="94.06"><stop offset="0" stop-color="#FBF4E4"/><stop offset="1" stop-color="#EAD7A9"/></linearGradient><linearGradient id="ktr" gradientUnits="userSpaceOnUse" x1="150.98" y1="23.8" x2="210.38" y2="126.67"><stop offset="0" stop-color="#E9D29C"/><stop offset="1" stop-color="#C8AA6E"/></linearGradient><linearGradient id="kbl" gradientUnits="userSpaceOnUse" x1="48.1" y1="83.19" x2="94.06" y2="236.22"><stop offset="0" stop-color="#C29E5E"/><stop offset="1" stop-color="#6E5222"/></linearGradient><linearGradient id="kbr" gradientUnits="userSpaceOnUse" x1="129.24" y1="104.93" x2="94.06" y2="236.22"><stop offset="0" stop-color="#7DF9EE"/><stop offset="0.42" stop-color="#0AC8B9"/><stop offset="1" stop-color="#05706B"/></linearGradient><clipPath id="kctl"><path d="M142.75,28.55 L124.49,96.7 L56.33,78.44 Z"/></clipPath><clipPath id="kctr"><path d="M205.63,118.44 L137.47,100.18 L155.73,32.03 Z"/></clipPath></defs>
+  <path d="M142.75,28.55 L124.49,96.7 L56.33,78.44 Z" fill="url(#ktl)"/>
+  <path d="M205.63,118.44 L137.47,100.18 L155.73,32.03 Z" fill="url(#ktr)"/>
+  <path d="M50.37,90.76 L121.01,109.68 L90.39,223.97 Z" fill="url(#kbl)"/>
+  <path d="M103.37,227.45 L133.99,113.16 L204.63,132.09 Z" fill="url(#kbr)"/>
+  <path d="M142.75,28.55 L56.33,78.44" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.85" stroke-linecap="round" clip-path="url(#kctl)"/>
+  <path d="M205.63,118.44 L155.73,32.03" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="1.85" stroke-linecap="round" clip-path="url(#kctr)"/>
+</svg>

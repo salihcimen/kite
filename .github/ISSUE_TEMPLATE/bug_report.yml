@@ -1,0 +1,47 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where?
+      multiple: true
+      options:
+        - Phone app
+        - Desktop app
+        - Automation (accept / ban / pick / runes / spells)
+        - Connection (local network or relay)
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Kite versions (shown in Settings on both apps) and Android version
+      placeholder: "desktop 1.1.0, phone 1.1.0, Android 14"
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options:
+        - Same Wi-Fi
+        - Different networks (relay)
+        - Not sure
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: >-
+        Desktop logs open from the desktop Settings (logs button). Remove anything you don't want to share.
+        Never paste the pairing QR code or the 6-digit code.
+      render: text

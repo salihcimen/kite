@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 432" width="432" height="432">
+  <title>Kite</title>
+  <defs><radialGradient id="bg" cx="38%" cy="26%" r="92%"><stop offset="0" stop-color="#13305A"/><stop offset=".5" stop-color="#0A1428"/><stop offset="1" stop-color="#010A13"/></radialGradient><radialGradient id="bgg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0AC8B9" stop-opacity=".26"/><stop offset=".55" stop-color="#0AC8B9" stop-opacity=".08"/><stop offset="1" stop-color="#0AC8B9" stop-opacity="0"/></radialGradient><linearGradient id="bgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2C98E" stop-opacity=".55"/><stop offset=".5" stop-color="#C8AA6E" stop-opacity=".18"/><stop offset="1" stop-color="#C8AA6E" stop-opacity=".38"/></linearGradient></defs>
+  <rect width="432" height="432" fill="url(#bg)"/>
+  <ellipse cx="224.64" cy="194.4" rx="172.8" ry="172.8" fill="url(#bgg)"/>
+</svg>
