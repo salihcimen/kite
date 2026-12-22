@@ -382,7 +382,7 @@ class Bridge {
   async _handle(req, res) {
     const url = new URL(req.url, 'http://x');
     if (url.pathname === '/') return this._json(res, 200, { app: 'kite' });
-    if (!this._checkAuth(req, url)) return this._json(res, 401, { error: 'PIN hatalı' });
+    if (!this._checkAuth(req, url)) return this._json(res, 401, { error: 'wrong PIN' });
 
     if (url.pathname === '/api/hello') {
       return this._json(res, 200, { app: 'kite', name: os.hostname(), mock: this.mock, lcu: this.state.lcu });
@@ -412,7 +412,7 @@ class Bridge {
     if (url.pathname.startsWith('/lcu/')) return this._proxyLcu(req, res, url);
     if (url.pathname.startsWith('/asset/')) return this._asset(req, res, url);
     if (url.pathname.startsWith('/fe/')) return this._fe(req, res, url);
-    return this._json(res, 404, { error: 'bulunamadı' });
+    return this._json(res, 404, { error: 'not found' });
   }
 
   // Starts the League client through the Riot Client (no login needed; opens directly if signed in).
@@ -428,7 +428,7 @@ class Bridge {
       const key = lol && Object.keys(assoc).find((k) => path.resolve(k).toLowerCase() === path.resolve(lol).toLowerCase());
       rc = (key && assoc[key]) || j.rc_live || j.rc_default || null;
     } catch (_) { rc = null; }
-    if (!rc || !fs.existsSync(rc)) return { ok: false, error: 'Riot Client bulunamadı' };
+    if (!rc || !fs.existsSync(rc)) return { ok: false, error: 'Riot Client not found' };
     try {
       const { spawn } = require('child_process');
       spawn(rc, ['--launch-product=league_of_legends', '--launch-patchline=live'], { detached: true, stdio: 'ignore' }).unref();
@@ -437,7 +437,7 @@ class Bridge {
       this._nudgeRiotClient();
       return { ok: true };
     } catch (e) {
-      return { ok: false, error: 'Başlatılamadı: ' + e.message };
+      return { ok: false, error: 'Could not start: ' + e.message };
     }
   }
 
@@ -511,7 +511,7 @@ class Bridge {
   }
 
   async _icons(res) {
-    if (!this.state.lcu) return this._json(res, 503, { error: 'LoL istemcisi bağlı değil' });
+    if (!this.state.lcu) return this._json(res, 503, { error: 'League client not connected' });
     if (!this._iconMap) {
       const map = async (p) => {
         const r = await this.lcu.request('GET', p);
@@ -521,7 +521,7 @@ class Bridge {
         return out;
       };
       const [items, spells] = await Promise.all([map('/lol-game-data/assets/v1/items.json'), map('/lol-game-data/assets/v1/summoner-spells.json')]);
-      if (!Object.keys(items).length) return this._json(res, 502, { error: 'simgeler alınamadı' });
+      if (!Object.keys(items).length) return this._json(res, 502, { error: 'could not load icons' });
       this._iconMap = { items, spells };
     }
     return this._json(res, 200, this._iconMap);
@@ -534,9 +534,9 @@ class Bridge {
     const lcuPath = url.pathname.slice(4) + (qs ? '?' + qs : '');
     if (!lcuAllowed(req.method, lcuPath)) {
       console.log(`  LCU ${req.method} ${url.pathname.slice(4)} blocked (not on the allowlist)`);
-      return this._json(res, 403, { error: 'Bu istemci işlemine izin verilmiyor' });
+      return this._json(res, 403, { error: 'this client request is not allowed' });
     }
-    if (!this.state.lcu) return this._json(res, 503, { error: 'LoL istemcisi bağlı değil' });
+    if (!this.state.lcu) return this._json(res, 503, { error: 'League client not connected' });
     let body = ['GET', 'HEAD', 'DELETE'].includes(req.method) ? null : await this._readBody(req);
     const act = req.method === 'PATCH' && /^\/lol-champ-select\/v1\/session\/actions\/(\d+)$/.exec(url.pathname.slice(4));
     if (act) body = await this.auto.filterAction(act[1], body);
@@ -550,7 +550,7 @@ class Bridge {
   async _asset(req, res, url) {
     const assetPath = url.pathname.slice('/asset'.length); // /lol-game-data/assets/v1/...
     if (!/^\/lol-game-data\/assets\/[\w\-./]+$/.test(assetPath) || assetPath.includes('..')) {
-      return this._json(res, 400, { error: 'geçersiz yol' });
+      return this._json(res, 400, { error: 'invalid path' });
     }
     const file = path.join(this.assetDir, crypto.createHash('sha1').update(assetPath.toLowerCase()).digest('hex'));
     const type = assetPath.endsWith('.png') ? 'image/png' : assetPath.endsWith('.json') ? 'application/json' : 'image/jpeg';
@@ -574,7 +574,7 @@ class Bridge {
       this._inflight.set(key, job);
     }
     const buf = await job.catch(() => null);
-    if (!buf || (!isJson && !validImage(buf))) return this._json(res, 404, { error: 'görsel bulunamadı' });
+    if (!buf || (!isJson && !validImage(buf))) return this._json(res, 404, { error: 'image not found' });
     if (!isJson) {
       // atomic write: no broken file if interrupted
       const tmp = `${file}.${process.pid}.tmp`;
@@ -597,11 +597,11 @@ class Bridge {
 
   _fe(req, res, url) {
     const rel = url.pathname.slice('/fe/'.length);
-    if (!/^[\w\-./]+$/.test(rel) || rel.includes('..')) return this._json(res, 400, { error: 'geçersiz yol' });
+    if (!/^[\w\-./]+$/.test(rel) || rel.includes('..')) return this._json(res, 400, { error: 'invalid path' });
     this.feAssets.setRoot(this.lolDir());
     let a = null;
     try { a = this.feAssets.get(rel); } catch (_) { a = null; }
-    if (!a) return this._json(res, 404, { error: 'bulunamadı' });
+    if (!a) return this._json(res, 404, { error: 'not found' });
     res.writeHead(200, { 'Content-Type': a.mime, 'Cache-Control': 'public, max-age=604800', 'Content-Length': a.data.length });
     res.end(a.data);
   }

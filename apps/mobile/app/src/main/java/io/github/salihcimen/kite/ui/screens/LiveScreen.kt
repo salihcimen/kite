@@ -101,7 +101,7 @@ fun LiveGameView(st: LcuState) {
             Text("${mine.sumOf { it.k }}", style = display(24.sp, color = ALLY), modifier = Modifier.weight(1f), textAlign = TextAlign.End)
             Column(Modifier.padding(horizontal = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(fmtTime(gameTime), style = display(20.sp, spacing = 1.sp))
-                Text("CANLI", style = display(9.sp, color = ENEMY, spacing = 2.sp))
+                Text(t("CANLI", "LIVE"), style = display(9.sp, color = ENEMY, spacing = 2.sp))
             }
             Text("${theirs.sumOf { it.k }}", style = display(24.sp, color = ENEMY), modifier = Modifier.weight(1f))
         }

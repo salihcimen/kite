@@ -420,7 +420,7 @@ class AutoPilot {
       let r = await this.req('PUT', `/lol-perks/v1/pages/${mine.id}`, { ...body, id: mine.id });
       if (!r.ok) { await this.req('DELETE', `/lol-perks/v1/pages/${mine.id}`); r = await this.req('POST', '/lol-perks/v1/pages', body); }
       if (r.ok && r.data && r.data.id) await this.req('PUT', '/lol-perks/v1/currentpage', String(r.data.id));
-      return r.ok ? true : 'Rün sayfası güncellenemedi';
+      return r.ok ? true : { tr: 'Rün sayfası güncellenemedi', en: 'Could not update the rune page' };
     }
     const r = await this.req('POST', '/lol-perks/v1/pages', body);
     if (r.ok) { if (r.data && r.data.id) await this.req('PUT', '/lol-perks/v1/currentpage', String(r.data.id)); return true; }

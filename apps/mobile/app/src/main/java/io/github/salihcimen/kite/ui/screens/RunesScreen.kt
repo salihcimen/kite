@@ -216,7 +216,7 @@ private fun RecCard(r: RecommendedPage, perks: Map<Int, Perk>, applied: Boolean,
         when {
             busy -> DotsText("", body(14.sp, RC.Blue2))
             applied -> Icon(Icons.Default.Check, null, tint = RC.Blue1)
-            else -> Text("UYGULA", style = display(10.sp, color = RC.Gold2))
+            else -> Text(t("UYGULA", "APPLY"), style = display(10.sp, color = RC.Gold2))
         }
     }
 }
@@ -286,7 +286,7 @@ private fun PagesTab(onEdit: (PerkPage) -> Unit) {
                 Text(t(" YENİ SAYFA OLUŞTUR", " CREATE NEW PAGE"), style = display(13.sp, color = RC.Gold2, spacing = 1.5.sp))
             } else {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("SAYFA SINIRI DOLU", style = display(13.sp, color = RC.Grey1, spacing = 1.5.sp))
+                    Text(t("SAYFA SINIRI DOLU", "PAGE LIMIT REACHED"), style = display(13.sp, color = RC.Grey1, spacing = 1.5.sp))
                     Text(t("Mevcut bir sayfayı düzenleyebilir ya da önerilenlerden birini uygulayabilirsin", "Edit an existing page or apply one of the recommended ones"), style = body(11.sp, RC.Grey2), textAlign = TextAlign.Center)
                 }
             }

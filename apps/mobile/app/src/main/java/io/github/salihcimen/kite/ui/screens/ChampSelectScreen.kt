@@ -300,7 +300,7 @@ private fun RunesTimerChip(st: LcuState, m: ChampSelectModel, modifier: Modifier
     Column(modifier.width(84.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(secs.toString(), style = display(22.sp, color = c, spacing = 1.sp))
         TimerBar(remainingMs.toFloat() / t.totalTimeInPhase.coerceAtLeast(1), if (urgent) RC.Red else RC.Blue2, Modifier.fillMaxWidth())
-        if (m.isMyTurn) Text("SIRA SENDE", style = display(9.sp, color = c, spacing = 1.sp), maxLines = 1)
+        if (m.isMyTurn) Text(t("SIRA SENDE", "YOUR TURN"), style = display(9.sp, color = c, spacing = 1.sp), maxLines = 1)
     }
 }
 
@@ -359,7 +359,7 @@ private fun TeamPanel(m: ChampSelectModel) {
             Modifier.fillMaxWidth().clickable(remember { MutableInteractionSource() }, null) { expanded = !expanded }.padding(horizontal = 6.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("TAKIMIN", style = display(10.sp, color = RC.Blue2, spacing = 2.sp), modifier = Modifier.weight(1f))
+            Text(t("TAKIMIN", "YOUR TEAM"), style = display(10.sp, color = RC.Blue2, spacing = 2.sp), modifier = Modifier.weight(1f))
             Icon(if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, null, tint = RC.Gold4, modifier = Modifier.size(18.dp))
             Text(if (m.s.theirTeam.isEmpty()) "" else t("RAKİP", "ENEMY"), style = display(10.sp, color = RC.Red1, spacing = 2.sp), modifier = Modifier.weight(1f), textAlign = TextAlign.End)
         }
@@ -543,7 +543,7 @@ private fun BansRow(m: ChampSelectModel) {
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             repeat(m.banSlots) { i -> BanSlot(m.myTeamBans.getOrNull(i)) }
         }
-        Text("YASAKLAR", style = display(9.sp, color = RC.Grey2, spacing = 2.sp), modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+        Text(t("YASAKLAR", "BANS"), style = display(9.sp, color = RC.Grey2, spacing = 2.sp), modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             repeat(m.banSlots) { i -> BanSlot(m.theirTeamBans.getOrNull(i)) }
         }
@@ -942,7 +942,7 @@ private fun AutoPlanBanner(st: LcuState, champName: String?) {
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(if (ban) t("OTOMATİK YASAK", "AUTO BAN") else t("OTOMATİK KİLİT", "AUTO LOCK"), style = display(10.sp, color = accent, spacing = 1.2.sp))
-                    Text("${champName ?: "Şampiyon"} · ${(left + 999) / 1000} sn", style = body(13.sp, RC.Gold1, FontWeight.SemiBold), maxLines = 1)
+                    Text("${champName ?: t("Şampiyon", "Champion")} · ${(left + 999) / 1000} ${t("sn", "s")}", style = body(13.sp, RC.Gold1, FontWeight.SemiBold), maxLines = 1)
                 }
                 Text(
                     t("İPTAL", "CANCEL"), style = display(12.sp, color = RC.Gold2, spacing = 1.5.sp),

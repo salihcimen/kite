@@ -376,7 +376,7 @@ private fun NoLobby() {
                             DiamondMark(on)
                             Spacer(Modifier.width(14.dp))
                             Column {
-                                Text((opt?.name ?: Queues.name(id)).uppercase(java.util.Locale.forLanguageTag("tr")), style = display(14.sp, color = if (on) RC.Gold1 else NavGold, spacing = 1.sp))
+                                Text((opt?.name ?: Queues.name(id)).uppercase(io.github.salihcimen.kite.data.I18n.locale), style = display(14.sp, color = if (on) RC.Gold1 else NavGold, spacing = 1.sp))
                                 if (opt != null) Text(opt.sub, style = body(12.sp, RC.Grey1))
                             }
                         }
@@ -402,7 +402,7 @@ private fun QueueList(current: Int, onPick: (Int) -> Unit) {
                 DiamondMark(sel)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(q.name.uppercase(java.util.Locale.forLanguageTag("tr")), style = display(14.sp, color = if (sel) RC.Gold1 else NavGold, spacing = 1.sp))
+                    Text(q.name.uppercase(io.github.salihcimen.kite.data.I18n.locale), style = display(14.sp, color = if (sel) RC.Gold1 else NavGold, spacing = 1.sp))
                     Text(q.sub, style = body(12.sp, RC.Grey1))
                 }
             }
@@ -508,7 +508,7 @@ private fun PlayOrb(st: LcuState, searching: Boolean, enabled: Boolean) {
             AnimatedContent(searching, transitionSpec = { (fadeIn(tween(350)) + scaleIn(initialScale = 0.8f)) togetherWith fadeOut(tween(200)) }, label = "orb") { s ->
                 if (s) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("SIRADA", style = display(13.sp, color = RC.Blue2, spacing = 3.sp))
+                        Text(t("SIRADA", "IN QUEUE"), style = display(13.sp, color = RC.Blue2, spacing = 3.sp))
                         Text(fmtTime(elapsed), style = display(46.sp, color = RC.Gold1, spacing = 1.sp))
                         if (est > 0) Text("Tahmini ${fmtTime(est)}", style = body(12.sp, RC.Grey1))
                         Spacer(Modifier.height(8.dp))

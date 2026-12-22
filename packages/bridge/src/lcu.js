@@ -139,7 +139,7 @@ class LcuConnector extends EventEmitter {
   /** HTTP request to the LCU. Returns { status, headers, body: Buffer } */
   request(method, urlPath, body) {
     return new Promise((resolve, reject) => {
-      if (!this.creds) return reject(new Error('LCU bağlı değil'));
+      if (!this.creds) return reject(new Error('League client not connected'));
       const data = body === undefined || body === null ? null
         : Buffer.isBuffer(body) ? body : Buffer.from(typeof body === 'string' ? body : JSON.stringify(body));
       const req = https.request({
@@ -159,7 +159,7 @@ class LcuConnector extends EventEmitter {
         res.on('data', (c) => chunks.push(c));
         res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
       });
-      req.on('timeout', () => req.destroy(new Error('LCU zaman aşımı')));
+      req.on('timeout', () => req.destroy(new Error('League client timed out')));
       req.on('error', reject);
       if (data) req.write(data);
       req.end();

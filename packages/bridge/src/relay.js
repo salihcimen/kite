@@ -33,7 +33,7 @@ function seal(key, obj) {
 
 function open(key, text) {
   const raw = Buffer.from(text, 'base64');
-  if (raw.length < 29) throw new Error('kısa çerçeve');
+  if (raw.length < 29) throw new Error('frame too short');
   const iv = raw.subarray(0, 12);
   const tag = raw.subarray(raw.length - 16);
   const d = crypto.createDecipheriv('aes-256-gcm', key, iv);
@@ -47,10 +47,10 @@ const REPLAY_WINDOW_MS = 10 * 60 * 1000;
 function replayCheck(state, text, msg, now = Date.now()) {
   if (!state.seenIv) state.seenIv = new Map();
   const ts = Number(msg.ts);
-  if (!Number.isFinite(ts)) return 'zaman damgası yok';
-  if (Math.abs(now - ts) > REPLAY_WINDOW_MS) return 'telefonla bilgisayarın saati arasında 10 dakikadan fazla fark var';
+  if (!Number.isFinite(ts)) return 'no timestamp';
+  if (Math.abs(now - ts) > REPLAY_WINDOW_MS) return 'the phone and computer clocks differ by more than 10 minutes';
   const iv = text.slice(0, 16); // base64 of the 12-byte IV
-  if (state.seenIv.has(iv)) return 'tekrarlanan çerçeve';
+  if (state.seenIv.has(iv)) return 'repeated frame';
   state.seenIv.set(iv, now);
   if (state.seenIv.size > 2000 || !state._ivSweep || now - state._ivSweep > 60000) {
     state._ivSweep = now;

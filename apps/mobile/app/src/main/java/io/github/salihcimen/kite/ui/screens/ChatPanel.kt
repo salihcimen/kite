@@ -210,7 +210,7 @@ fun ChatSheet(st: LcuState, onClose: () -> Unit) {
         ) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 6.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("SOHBET", style = display(15.sp, spacing = 2.sp))
+                    Text(t("SOHBET", "CHAT"), style = display(15.sp, spacing = 2.sp))
                     Text(chat?.let { chatTitle(it.type) } ?: t("Grup sohbeti yok", "No group chat"), style = body(11.sp, RC.Gold3))
                 }
                 Box(Modifier.size(40.dp).clickable(onClick = onClose), contentAlignment = Alignment.Center) {

@@ -110,7 +110,7 @@ private val TIER_TR = mapOf(
     "DIAMOND" to t("Elmas", "Diamond"), "MASTER" to t("Usta", "Master"), "GRANDMASTER" to t("Büyükusta", "Grandmaster"), "CHALLENGER" to t("Şampiyon", "Challenger"),
 )
 private val RQ = mapOf("RANKED_SOLO_5x5" to t("Tek/Çift", "Solo/Duo"), "RANKED_FLEX_SR" to t("Esnek 5v5", "Flex 5v5"))
-private fun trUp(s: String) = s.uppercase(Locale.forLanguageTag("tr"))
+private fun trUp(s: String) = s.uppercase(io.github.salihcimen.kite.data.I18n.locale)
 private fun tierText(tier: String, div: String): String {
     if (tier.isBlank() || tier == "NONE") return t("Derecesiz", "Unranked")
     val n = TIER_TR[tier] ?: tier
@@ -388,8 +388,8 @@ private fun Modifier.squareFraction(f: Float) = this.then(Modifier.fillMaxWidth(
 @Composable
 private fun MasteryStat(o: Overview) {
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("USTALIK PUANI", style = display(11.sp, color = NavGold, spacing = 1.sp), maxLines = 1)
-        Text(if (o.score > 0) "%,d".format(Locale.forLanguageTag("tr"), o.score) else "—", style = display(11.sp, color = RC.Gold1, spacing = 0.8.sp), modifier = Modifier.height(16.dp))
+        Text(t("USTALIK PUANI", "MASTERY POINTS"), style = display(11.sp, color = NavGold, spacing = 1.sp), maxLines = 1)
+        Text(if (o.score > 0) "%,d".format(io.github.salihcimen.kite.data.I18n.locale, o.score) else "—", style = display(11.sp, color = RC.Gold1, spacing = 0.8.sp), modifier = Modifier.height(16.dp))
         Box(Modifier.size(96.dp), contentAlignment = Alignment.TopCenter) {
             if (o.topChamp > 0) {
                 Box(
@@ -437,7 +437,7 @@ private fun HistorySummary(games: List<Game>) {
     val wins = counted.count { it.win }
     val k = counted.sumOf { it.k }; val d = counted.sumOf { it.d }; val a = counted.sumOf { it.a }
     val n = counted.size.coerceAtLeast(1)
-    fun f1(v: Double) = "%.1f".format(Locale.forLanguageTag("tr"), v)
+    fun f1(v: Double) = "%.1f".format(io.github.salihcimen.kite.data.I18n.locale, v)
     val top = games.groupingBy { it.champ }.eachCount().entries.sortedByDescending { it.value }.take(3)
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)) {
         Text(t("SON ${games.size} MAÇ", "LAST ${games.size} GAMES"), style = display(13.sp, color = RC.Gold1, spacing = 1.2.sp))
@@ -450,7 +450,7 @@ private fun HistorySummary(games: List<Game>) {
                 }
                 Spacer(Modifier.height(8.dp))
                 Row {
-                    SummaryNum(if (counted.isNotEmpty()) "%.2f".format(Locale.forLanguageTag("tr"), (k + a).toDouble() / d.coerceAtLeast(1)) else "—", "KDA", Modifier.weight(1f))
+                    SummaryNum(if (counted.isNotEmpty()) "%.2f".format(io.github.salihcimen.kite.data.I18n.locale, (k + a).toDouble() / d.coerceAtLeast(1)) else "—", "KDA", Modifier.weight(1f))
                     SummaryNum("${f1(k.toDouble() / n)} / ${f1(d.toDouble() / n)} / ${f1(a.toDouble() / n)}", "ortalama", Modifier.weight(1f))
                 }
             }
@@ -531,7 +531,7 @@ private fun GameRow(g: Game, icons: Pair<Map<Int, String>, Map<Int, String>>?, o
                 Text("${g.cs}", style = display(11.sp, color = RC.Gold1, spacing = 0.sp))
                 Text(" CS", style = display(8.5.sp, color = RC.Grey1, spacing = 0.5.sp), modifier = Modifier.padding(bottom = 1.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("%,d".format(Locale.forLanguageTag("tr"), g.gold), style = display(11.sp, color = RC.Gold1, spacing = 0.sp), maxLines = 1)
+                Text("%,d".format(io.github.salihcimen.kite.data.I18n.locale, g.gold), style = display(11.sp, color = RC.Gold1, spacing = 0.sp), maxLines = 1)
             }
             Text("${mapName(g.map).ifBlank { "—" }} · ${g.duration / 60}:${"%02d".format(g.duration % 60)} · $date", style = body(10.sp, RC.Grey2), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }

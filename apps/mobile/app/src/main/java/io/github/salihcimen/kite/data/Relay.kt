@@ -167,7 +167,7 @@ object Relay {
     }
 
     private fun failAll() {
-        pending.values.forEach { it.complete(Triple(503, "application/json", """{"message":"İnternet bağlantısı koptu"}""".toByteArray())) }
+        pending.values.forEach { it.complete(Triple(503, "application/json", msgJson(t("İnternet bağlantısı koptu", "Internet connection lost")))) }
         pending.clear()
     }
 
@@ -196,14 +196,16 @@ object Relay {
         })
         val (code, ct, bytes) = if (!sent) {
             pending.remove(id)
-            Triple(503, "application/json", """{"message":"Bilgisayara ulaşılamıyor"}""".toByteArray())
+            Triple(503, "application/json", msgJson(t("Bilgisayara ulaşılamıyor", "Can\'t reach the computer")))
         } else runBlocking { withTimeoutOrNull(20_000) { d.await() } } ?: run {
             pending.remove(id)
-            Triple(504, "application/json", """{"message":"Bilgisayar yanıt vermedi"}""".toByteArray())
+            Triple(504, "application/json", msgJson(t("Bilgisayar yanıt vermedi", "The computer didn\'t respond")))
         }
-        Response.Builder().request(req).protocol(Protocol.HTTP_1_1).code(code).message(if (code < 400) "OK" else "Hata")
+        Response.Builder().request(req).protocol(Protocol.HTTP_1_1).code(code).message(if (code < 400) "OK" else "Error")
             .body(bytes.toResponseBody(ct.toMediaTypeOrNull()))
             .apply { if (code < 400 && !path.endsWith(".json") && path.startsWith("/asset/")) header("Cache-Control", "public, max-age=2592000") }
             .build()
     }
 }
+
+private fun msgJson(text: String): ByteArray = buildJsonObject { put("message", text) }.toString().toByteArray()

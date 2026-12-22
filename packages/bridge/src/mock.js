@@ -18,13 +18,13 @@ const T = {
 };
 
 const QUEUES = {
-  400: { description: 'Seçmeli Normal', gameMode: 'CLASSIC', draft: true },
-  420: { description: 'Dereceli Tek/Çift', gameMode: 'CLASSIC', draft: true },
-  440: { description: 'Dereceli Esnek', gameMode: 'CLASSIC', draft: true },
+  400: { description: 'Normal Draft', gameMode: 'CLASSIC', draft: true },
+  420: { description: 'Ranked Solo/Duo', gameMode: 'CLASSIC', draft: true },
+  440: { description: 'Ranked Flex', gameMode: 'CLASSIC', draft: true },
   450: { description: 'ARAM', gameMode: 'ARAM', draft: false },
   2400: { description: 'ARAM: Mayhem', gameMode: 'KIWI', draft: false },
-  480: { description: 'Tam Gaz', gameMode: 'SWIFTPLAY', draft: false },
-  490: { description: 'Hızlı Oyun', gameMode: 'CLASSIC', draft: false },
+  480: { description: 'Swiftplay', gameMode: 'SWIFTPLAY', draft: false },
+  490: { description: 'Quickplay', gameMode: 'CLASSIC', draft: false },
 };
 
 const BOT_NAMES = ['Gölge Avcısı', 'MidOrFeed', 'Kuzey Rüzgarı', 'Orman Kralı', 'Baron Sever', 'Ward Ustası', 'Kayıp Elf'];
@@ -89,7 +89,7 @@ class MockLcu extends EventEmitter {
       this.styles = JSON.parse(st.toString()).styles.map((x) => ({ id: x.id, name: x.name, iconPath: x.iconPath, slots: x.slots, allowedSubStyles: x.allowedSubStyles || [] }));
       this.perks = JSON.parse(pk.toString()).map((x) => ({ id: x.id, name: x.name, iconPath: x.iconPath, shortDesc: x.shortDesc, longDesc: x.longDesc }));
       const mk = (name, sId, editable) => ({ ...this._buildPage(sId, false), id: this.pageSeq++, name, isEditable: editable, isDeletable: editable, isValid: true });
-      this.pages = [mk('Ahri Orta', 8200, true), mk('Lee Sin - Orman', 8000, true), mk('Kurşun Yağmuru', 8000, true), mk('Otomatik Sayfa', 8100, false)];
+      this.pages = [mk('Ahri Mid', 8200, true), mk('Lee Sin Jungle', 8000, true), mk('Bullet Rain', 8000, true), mk('Auto Page', 8100, false)];
       this.currentPageId = this.pages[0].id;
       console.log(`  Simulation: loaded ${this.styles.length} rune paths`);
     } catch (e) {
@@ -187,10 +187,10 @@ class MockLcu extends EventEmitter {
       if (!q.draft) { fm.firstPositionPreference = 'UNSELECTED'; fm.secondPositionPreference = 'UNSELECTED'; }
       this.st.lobby.members.push(fm);
       this._pushLobby();
-      this._chatSystem(`${f.gameName} lobiye katıldı.`);
-      if (i === 0) this._after(1800, () => this._chatSay('mock-f1', 'Kayra', 'selam, ben destek oynarım'));
+      this._chatSystem(`${f.gameName} joined the lobby.`);
+      if (i === 0) this._after(1800, () => this._chatSay('mock-f1', 'Kayra', 'hi, I can play support'));
     }));
-    this.st.gameflow = { gameData: { queue: { id: Number(queueId), description: q.description, gameMode: q.gameMode }, playerChampionSelections: [] }, map: { name: q.gameMode === 'ARAM' ? 'Sonsuz Uçurum' : 'Sihirdar Vadisi' } };
+    this.st.gameflow = { gameData: { queue: { id: Number(queueId), description: q.description, gameMode: q.gameMode }, playerChampionSelections: [] }, map: { name: q.gameMode === 'ARAM' ? 'Howling Abyss' : "Summoner's Rift" } };
     this._pushLobby();
     this._pushGameflow();
     this._setPhase('Lobby');
@@ -313,8 +313,8 @@ class MockLcu extends EventEmitter {
     this.groupIndex = -1;
     this._setPhase('ChampSelect');
     this._chatReset('championSelect');
-    this._after(4000, () => this._chatSystem('Şampiyon seçimi sohbetine katıldın.'));
-    this._after(9000, () => this._chatSay('mock-f1', 'Kayra', 'ben destek alıyorum, sen ne oynarsın?'));
+    this._after(4000, () => this._chatSystem('You joined the champ select chat.'));
+    this._after(9000, () => this._chatSay('mock-f1', 'Kayra', 'I am taking support, what do you play?'));
     if (draft) this._beginPlanning();
     else this._nextGroup();
   }
@@ -704,7 +704,7 @@ class MockLcu extends EventEmitter {
     }
 
     if (M('POST', /^\/lol-lobby\/v2\/lobby$/)) {
-      if (['Matchmaking', 'ReadyCheck', 'ChampSelect', 'InProgress', 'GameStart'].includes(st.phase)) return this._res(400, { message: 'Şu an lobi değiştirilemez' });
+      if (['Matchmaking', 'ReadyCheck', 'ChampSelect', 'InProgress', 'GameStart'].includes(st.phase)) return this._res(400, { message: 'Lobby cannot be changed now' });
       this._createLobby((body && body.queueId) || 420);
       return this._res(200, st.lobby);
     }
@@ -713,11 +713,11 @@ class MockLcu extends EventEmitter {
       st.lobby = null; this._pushLobby(); this._setPhase('None');
       return this._res(204);
     }
-    if (M('POST', /^\/lol-lobby\/v2\/lobby\/matchmaking\/search$/)) return this._startSearch() ? this._res(204) : this._res(400, { message: 'Lobide değilsin' });
+    if (M('POST', /^\/lol-lobby\/v2\/lobby\/matchmaking\/search$/)) return this._startSearch() ? this._res(204) : this._res(400, { message: 'Not in a lobby' });
     if (M('DELETE', /^\/lol-lobby\/v2\/lobby\/matchmaking\/search$/)) { this._cancelSearch(); return this._res(204); }
     if (M('POST', /^\/lol-lobby\/v2\/play-again$/)) { this._createLobby(st.lobby ? st.lobby.gameConfig.queueId : 420); return this._res(204); }
-    if (M('POST', /^\/lol-matchmaking\/v1\/ready-check\/accept$/)) return this._accept() ? this._res(204) : this._res(400, { message: 'Hazır kontrolü yok' });
-    if (M('POST', /^\/lol-matchmaking\/v1\/ready-check\/decline$/)) return this._decline() ? this._res(204) : this._res(400, { message: 'Hazır kontrolü yok' });
+    if (M('POST', /^\/lol-matchmaking\/v1\/ready-check\/accept$/)) return this._accept() ? this._res(204) : this._res(400, { message: 'No ready check' });
+    if (M('POST', /^\/lol-matchmaking\/v1\/ready-check\/decline$/)) return this._decline() ? this._res(204) : this._res(400, { message: 'No ready check' });
 
     if (M('GET', /^\/lol-champ-select\/v1\/(pickable|bannable)-champion-ids$/)) {
       return this._res(200, p.includes('pickable') ? [...this.owned] : this.champs.map((c) => c.id));
@@ -726,18 +726,18 @@ class MockLcu extends EventEmitter {
     if ((m = M('PATCH', /^\/lol-champ-select\/v1\/session\/actions\/(\d+)$/))) {
       if (!this.s) return notFound();
       const a = this._allActions().find((x) => x.id === Number(m[1]));
-      if (!a || a.actorCellId !== this._local()) return this._res(400, { message: 'Bu eylem senin değil' });
-      if (a.completed) return this._res(400, { message: 'Eylem zaten tamamlandı' });
+      if (!a || a.actorCellId !== this._local()) return this._res(400, { message: 'Not your action' });
+      if (a.completed) return this._res(400, { message: 'Action already completed' });
       const champ = Number(body && body.championId) || 0;
-      if (champ && this._unavailable(a.actorCellId).has(champ)) return this._res(400, { message: 'Şampiyon kullanılamaz' });
-      if (a.type === 'pick' && champ && !this.owned.has(champ)) return this._res(400, { message: 'Şampiyona sahip değilsin' });
+      if (champ && this._unavailable(a.actorCellId).has(champ)) return this._res(400, { message: 'Champion not available' });
+      if (a.type === 'pick' && champ && !this.owned.has(champ)) return this._res(400, { message: 'Champion not owned' });
       const me = this._member(this._local());
       if (this.s.timer.phase === 'PLANNING') {
-        if (a.type !== 'pick') return this._res(400, { message: 'Planlamada sadece seçim niyeti' });
+        if (a.type !== 'pick') return this._res(400, { message: 'Only pick intent during planning' });
         me.championPickIntent = champ;
       } else if (!a.isInProgress) {
         // as in the real client: touching the pick action before your turn declares an intent
-        if (a.type !== 'pick') return this._res(400, { message: 'Sıra sende değil' });
+        if (a.type !== 'pick') return this._res(400, { message: 'Not your turn' });
         me.championPickIntent = champ; a.championId = champ;
       } else {
         a.championId = champ;
@@ -750,15 +750,15 @@ class MockLcu extends EventEmitter {
     if ((m = M('POST', /^\/lol-champ-select\/v1\/session\/actions\/(\d+)\/complete$/))) {
       if (!this.s) return notFound();
       const a = this._allActions().find((x) => x.id === Number(m[1]));
-      if (!a || a.actorCellId !== this._local() || !a.isInProgress) return this._res(400, { message: 'Sıra sende değil' });
-      if (!a.championId) return this._res(400, { message: 'Şampiyon seçilmedi' });
+      if (!a || a.actorCellId !== this._local() || !a.isInProgress) return this._res(400, { message: 'Not your turn' });
+      if (!a.championId) return this._res(400, { message: 'No champion selected' });
       this._complete(a, a.championId);
       return this._res(204);
     }
     if ((m = M('POST', /^\/lol-champ-select\/v1\/session\/(trades|champion-swaps|pick-order-swaps|position-swaps)\/(\d+)\/(request|accept|decline|cancel)$/))) {
       const kind = { trades: 'trades', 'champion-swaps': 'trades', 'pick-order-swaps': 'pickOrderSwaps', 'position-swaps': 'positionSwaps' }[m[1]];
       const code = this._swapAction(kind, Number(m[2]), m[3]);
-      return code === 204 ? this._res(204) : this._res(code, { message: 'Takas yapılamaz' });
+      return code === 204 ? this._res(204) : this._res(code, { message: 'Swap not possible' });
     }
     if (M('PATCH', /^\/lol-champ-select\/v1\/session\/my-selection$/)) {
       if (!this.s) return notFound();
@@ -771,7 +771,7 @@ class MockLcu extends EventEmitter {
       const me = this.s && this._member(this._local());
       if (!me || !me.championId) return this._res(200, []);
       const c = me.championId;
-      return this._res(200, [0, 1, 2, 3].map((n) => ({ id: c * 1000 + n, championId: c, name: n === 0 ? 'Varsayılan' : `Kostüm ${n}`, unlocked: n < 3, disabled: false, ownership: { owned: n < 3 } })));
+      return this._res(200, [0, 1, 2, 3].map((n) => ({ id: c * 1000 + n, championId: c, name: n === 0 ? 'Default' : `Skin ${n}`, unlocked: n < 3, disabled: false, ownership: { owned: n < 3 } })));
     }
     // lobby role preference
     if (M('PUT', /^\/lol-lobby\/v2\/lobby\/members\/localMember\/position-preferences$/)) {
@@ -789,14 +789,14 @@ class MockLcu extends EventEmitter {
     if ((m = M('POST', /^\/lol-chat\/v1\/conversations\/([^/]+)\/messages$/))) {
       if (!this.chat || decodeURIComponent(m[1]) !== this.chat.id) return notFound();
       this._chatSay(this.summoner.puuid, this.summoner.gameName, String((body && body.body) || ''));
-      if (Math.random() < 0.6) this._after(1500 + rnd(0, 1500), () => this._chatSay('mock-f1', 'Kayra', pick(['tamamdır', 'olur 👍', 'hadi bakalım', 'gg'])));
+      if (Math.random() < 0.6) this._after(1500 + rnd(0, 1500), () => this._chatSay('mock-f1', 'Kayra', pick(['ok', 'sure 👍', "let's go", 'gg'])));
       return this._res(200, this.chat.messages[this.chat.messages.length - 1]);
     }
     if (M('GET', /^\/lol-game-data\/assets\/v1\/items\.json$/)) {
       try {
         if (!this.items) { const { fetchUrl, CDRAGON } = require('./server'); this.items = JSON.parse((await fetchUrl(CDRAGON + '/v1/items.json')).toString()); }
         return this._res(200, this.items);
-      } catch (_) { return this._res(503, { message: 'Eşya verisi alınamadı' }); }
+      } catch (_) { return this._res(503, { message: 'Could not load item data' }); }
     }
     // game data: spells
     if (M('GET', /^\/lol-settings\/v2\/account\/LCUPreferences\/lol-champ-select$/)) {
@@ -806,7 +806,7 @@ class MockLcu extends EventEmitter {
       try {
         if (!this.spells) { const { fetchUrl, CDRAGON } = require('./server'); this.spells = JSON.parse((await fetchUrl(CDRAGON + '/v1/summoner-spells.json')).toString()); }
         return this._res(200, this.spells);
-      } catch (_) { return this._res(503, { message: 'Büyü verisi alınamadı' }); }
+      } catch (_) { return this._res(503, { message: 'Could not load spell data' }); }
     }
     if ((m = M('GET', /^\/lol-regalia\/v2\/summoners\/(\d+)\/regalia$/))) {
       const r = { 1: ['lastSeasonHighestRank', 'GOLD'], 100: ['lastSeasonHighestRank', 'EMERALD'], 101: ['blank', 'SILVER'] }[m[1]] || ['blank', 'UNRANKED'];
@@ -841,7 +841,7 @@ class MockLcu extends EventEmitter {
       this.currentPageId = id; return this._res(204);
     }
     if (M('POST', /^\/lol-perks\/v1\/pages$/)) {
-      if (this.pages.filter((p) => p.isEditable).length >= 5) return this._res(400, { message: 'Rün sayfası sınırına ulaşıldı' });
+      if (this.pages.filter((p) => p.isEditable).length >= 5) return this._res(400, { message: 'Rune page limit reached' });
       const p = { id: this.pageSeq++, name: body.name, primaryStyleId: body.primaryStyleId, subStyleId: body.subStyleId, selectedPerkIds: body.selectedPerkIds, isEditable: true, isDeletable: true, isValid: true };
       this.pages.push(p);
       if (body.current) this.currentPageId = p.id;
@@ -849,7 +849,7 @@ class MockLcu extends EventEmitter {
     }
     if ((m = M('PUT', /^\/lol-perks\/v1\/pages\/(\d+)$/))) {
       const p = this.pages.find((x) => x.id === Number(m[1]));
-      if (!p || !p.isEditable) return this._res(400, { message: 'Düzenlenemez' });
+      if (!p || !p.isEditable) return this._res(400, { message: 'Not editable' });
       Object.assign(p, { name: body.name, primaryStyleId: body.primaryStyleId, subStyleId: body.subStyleId, selectedPerkIds: body.selectedPerkIds });
       if (body.current) this.currentPageId = p.id;
       return this._res(200, this._pagesOut().find((x) => x.id === p.id));
