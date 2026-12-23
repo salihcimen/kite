@@ -10,7 +10,8 @@
     "sync": "node scripts/sync-bridge.js",
     "start": "npm run sync && electron .",
     "mock": "npm run sync && electron . --mock",
-    "dist": "npm run sync && electron-builder --win nsis"
+    "dist": "npm run sync && electron-builder --win nsis",
+    "postinstall": "install-electron"
   },
   "dependencies": {
     "qrcode": "^1.5.4",
