@@ -136,9 +136,13 @@ fun AutomationScreen() {
             Spacer(Modifier.height(16.dp)); LolRule(); Spacer(Modifier.height(16.dp))
 
             LolHeading(t("RÜN VE BÜYÜLER", "RUNES AND SPELLS"))
-            LolCheck(cfg.runes, t("Önerilen rünleri kur", "Set recommended runes"), { save(cfg.copy(runes = it)) },
+            if (cfg.runeMode == "custom") LolCheck(cfg.runes, t("Şampiyona özel rün sayfalarımı kur", "Set my rune page for each champion"), { save(cfg.copy(runes = it)) },
+                note = t("Sayfası olmayan şampiyonlarda önerilen sayfa kurulur.", "Champions without one get the recommended page."))
+            else LolCheck(cfg.runes, t("Önerilen rünleri kur", "Set recommended runes"), { save(cfg.copy(runes = it)) },
                 note = t("Kendi sayfalarına dokunmaz; bunun için ayrı bir sayfa kullanır.", "Uses a separate page and never touches your own pages."))
-            LolCheck(cfg.spells, t("Önerilen büyüleri seç", "Set recommended spells"), { save(cfg.copy(spells = it)) },
+            if (cfg.spellMode == "custom") LolCheck(cfg.spells, t("Kendi büyü seçimimi kur", "Set my summoner spells"), { save(cfg.copy(spells = it)) },
+                note = t("Her rol ve ARAM için seçtiğin ikili.", "The pair you chose for each role and for ARAM."))
+            else LolCheck(cfg.spells, t("Önerilen büyüleri seç", "Set recommended spells"), { save(cfg.copy(spells = it)) },
                 note = t("Sihirdar Atılışı her zamanki tuşunda kalır.", "Flash stays on your usual key."))
             Spacer(Modifier.height(36.dp))
         }

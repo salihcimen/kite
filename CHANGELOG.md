@@ -4,6 +4,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-23
+
 ### Added
 - Encrypted connection on the local network for QR-paired phones; no PIN is sent.
 - Replay protection for requests over the relay and the local encrypted connection.
@@ -14,6 +16,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Desktop settings for the relay address, "connect with a code" and local network discovery.
 - Desktop update check (shows a link when a newer release is on GitHub).
 - Automation notices on the phone in its own language.
+- The simulated client (`--mock`) is in English.
 
 ### Changed
 - Renamed from Rift Remote to Kite. Desktop settings and pairing carry over; phones need to pair again.
@@ -26,6 +29,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Removed
 - Auto accept delay setting.
+
+### Fixed
+- After a game, the phone could briefly show the previous game's result while the new one was loading.
+- Map names now follow the app language.
+- Status bar icons were dark on phones using a light system theme.
+- Automation settings on the phone describe your own rune pages and summoner spells when those are selected.
 
 ## [1.0.0] - 2026-12-21
 

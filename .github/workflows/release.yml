@@ -98,6 +98,8 @@ jobs:
             on { print }
           ' CHANGELOG.md > notes.md
           if [ ! -s notes.md ]; then echo "::error::No CHANGELOG.md section for $v"; exit 1; fi
+          # stable names, so releases/latest/download/Kite-Setup.exe and Kite.apk always point to the newest version
+          ( cd out && cp Kite-Setup-*.exe Kite-Setup.exe && cp Kite-[0-9]*.apk Kite.apk )
           ( cd out && sha256sum * ) > checksums.txt
           { echo; echo '```'; cat checksums.txt; echo '```'; } >> notes.md
       - uses: softprops/action-gh-release@v3

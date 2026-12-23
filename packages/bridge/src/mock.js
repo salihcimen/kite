@@ -27,7 +27,7 @@ const QUEUES = {
   490: { description: 'Quickplay', gameMode: 'CLASSIC', draft: false },
 };
 
-const BOT_NAMES = ['Gölge Avcısı', 'MidOrFeed', 'Kuzey Rüzgarı', 'Orman Kralı', 'Baron Sever', 'Ward Ustası', 'Kayıp Elf'];
+const BOT_NAMES = ['Shadowstep', 'MidOrFeed', 'Northwind', 'JungleKing', 'BaronHunter', 'WardMaster', 'LostElf'];
 const POSITIONS = ['top', 'jungle', 'middle', 'bottom', 'utility'];
 
 const FALLBACK_CHAMPS = [
@@ -49,8 +49,8 @@ class MockLcu extends EventEmitter {
     this.champs = FALLBACK_CHAMPS;
     this.owned = new Set(this.champs.map((c) => c.id));
     this.summoner = {
-      accountId: 1, summonerId: 1, puuid: 'local-puuid', gameName: 'Sihirdar', tagLine: 'TR1',
-      displayName: 'Sihirdar', internalName: 'Sihirdar', summonerLevel: 187, profileIconId: 6631,
+      accountId: 1, summonerId: 1, puuid: 'local-puuid', gameName: 'Summoner', tagLine: 'KITE',
+      displayName: 'Summoner', internalName: 'Summoner', summonerLevel: 187, profileIconId: 6631,
     };
     this.st = { phase: 'None', lobby: null, search: null, readyCheck: null, session: null, gameflow: null };
     this.timers = new Set();
@@ -177,8 +177,8 @@ class MockLcu extends EventEmitter {
     };
     // party members join within a few seconds (for lobby banners and chat)
     const friends = [
-      { puuid: 'mock-f1', gameName: 'Kayra', tagLine: 'TR1', summonerIconId: 4568, summonerLevel: 241, firstPositionPreference: 'UTILITY', secondPositionPreference: 'BOTTOM' },
-      { puuid: 'mock-f2', gameName: 'Gece Avcısı', tagLine: 'EUW', summonerIconId: 6012, summonerLevel: 87, firstPositionPreference: 'TOP', secondPositionPreference: 'FILL' },
+      { puuid: 'mock-f1', gameName: 'Kayra', tagLine: 'EUW', summonerIconId: 4568, summonerLevel: 241, firstPositionPreference: 'UTILITY', secondPositionPreference: 'BOTTOM' },
+      { puuid: 'mock-f2', gameName: 'NightOwl', tagLine: 'EUW', summonerIconId: 6012, summonerLevel: 87, firstPositionPreference: 'TOP', secondPositionPreference: 'FILL' },
     ];
     this._chatReset('lobby');
     friends.forEach((f, i) => this._after(1500 + i * 2500, () => {
@@ -555,7 +555,7 @@ class MockLcu extends EventEmitter {
     const aram = queueId === 450 || queueId === 2400;
     const champs = [64, 238, 103, 157, 21, 222, 412, 86, 555, 99, 122, 145, 117, 266, 25, 875, 89, 711, 202, 54].filter((c) => c !== myChamp);
     const items = [3031, 3006, 6672, 3036, 3094, 3071, 3153, 3047, 6653, 3157, 3089, 3020, 6692, 3814, 3142, 3111, 6610, 3053, 3065, 3742];
-    const names = ['Gölge Avcısı', 'MidOrFeed', 'Kuzey Rüzgarı', 'Orman Kralı', 'Baron Sever', 'Ward Ustası', 'Kayıp Elf', 'Kayra', 'Gece Avcısı'];
+    const names = ['Shadowstep', 'MidOrFeed', 'Northwind', 'JungleKing', 'BaronHunter', 'WardMaster', 'LostElf', 'Kayra', 'NightOwl'];
     const dur = aram ? rnd(900, 1400) : rnd(1500, 2300);
     const keystones = [8005, 8010, 8112, 8128, 8214, 8229, 8437, 8439, 8351, 9923];
     const parts = []; const ids = [];
@@ -572,7 +572,7 @@ class MockLcu extends EventEmitter {
       st.item6 = aram ? 2052 : [3340, 3364, 3363][rnd(0, 2)];
       parts.push({ participantId: i + 1, teamId: team, championId: me ? myChamp : champs[(i * 3 + gameId) % champs.length], spell1Id: aram ? 32 : [11, 14, 12, 3, 7][i % 5], spell2Id: 4, stats: st });
       ids.push({ participantId: i + 1, player: me ? { gameName: this.summoner.gameName, tagLine: this.summoner.tagLine, puuid: this.summoner.puuid, profileIcon: this.summoner.profileIconId }
-        : { gameName: names[(i + gameId) % names.length], tagLine: 'TR1', puuid: 'mock-p' + i, profileIcon: 4568 + i } });
+        : { gameName: names[(i + gameId) % names.length], tagLine: 'EUW', puuid: 'mock-p' + i, profileIcon: 4568 + i } });
     }
     const team = (tid) => { const w = (tid === 100) === win; return { teamId: tid, win: w ? 'Win' : 'Fail', towerKills: w ? rnd(6, 11) : rnd(0, 5), inhibitorKills: w ? rnd(1, 3) : rnd(0, 1),
       dragonKills: aram ? 0 : (w ? rnd(2, 4) : rnd(0, 2)), baronKills: aram ? 0 : (w ? rnd(0, 2) : rnd(0, 1)), riftHeraldKills: 0, hordeKills: aram ? 0 : rnd(0, 3), bans: [] }; };
@@ -834,6 +834,7 @@ class MockLcu extends EventEmitter {
     if (M('GET', /^\/lol-perks\/v1\/styles$/)) return this._res(200, this.styles);
     if (M('GET', /^\/lol-perks\/v1\/perks$/)) return this._res(200, this.perks);
     if (M('GET', /^\/lol-perks\/v1\/pages$/)) return this._res(200, this._pagesOut());
+    if (M('GET', /^\/lol-perks\/v1\/inventory$/)) { const own = this.pages.filter((p) => p.isEditable).length; return this._res(200, { ownedPageCount: 5, canAddCustomPage: own < 5 }); }
     if (M('GET', /^\/lol-perks\/v1\/currentpage$/)) { const c = this._pagesOut().find((p) => p.current); return c ? this._res(200, c) : notFound(); }
     if (M('PUT', /^\/lol-perks\/v1\/currentpage$/)) {
       const id = Number(body);

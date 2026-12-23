@@ -883,7 +883,7 @@ private fun OfferDialog(ov: OfferView, m: ChampSelectModel) {
     ) {
         Text(ov.kind.title.uppercase(), style = display(18.sp, color = RC.Blue1, spacing = 2.sp))
         Spacer(Modifier.height(4.dp))
-        Text("$name seninle ${ov.kind.verbNoun} yapmak istiyor", style = body(13.sp, RC.Gold1), textAlign = TextAlign.Center)
+        Text(t("$name seninle ${ov.kind.verbNoun} yapmak istiyor", "$name sent you a ${ov.kind.verbNoun} request"), style = body(13.sp, RC.Gold1), textAlign = TextAlign.Center)
         Spacer(Modifier.height(14.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             when (ov.kind) {

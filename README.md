@@ -1,43 +1,91 @@
 <p align="center">
-  <img src="docs/images/icon.png" width="96" alt="Kite">
+  <img src="docs/images/icon.png" width="88" alt="">
 </p>
 
 <h1 align="center">Kite</h1>
 
-<p align="center">Control the League of Legends client from your phone: accept matches, ban, pick, set runes and spells.</p>
-
 <p align="center">
-  <a href="https://github.com/salihcimen/kite/actions/workflows/ci.yml"><img src="https://github.com/salihcimen/kite/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/desktop-Windows-informational" alt="Windows">
-  <img src="https://img.shields.io/badge/phone-Android%208%2B-informational" alt="Android 8+">
-  <a href="https://github.com/salihcimen/kite/releases"><img src="https://img.shields.io/github/v/release/salihcimen/kite" alt="Latest release"></a>
+  Control the League of Legends client from your phone.<br>
+  Accept matches, ban and pick, and set up runes from anywhere, or let the PC do it while you're away.
 </p>
 
-<p align="center"><a href="README.tr.md">Türkçe</a></p>
+<p align="center">
+  <a href="https://github.com/salihcimen/kite/releases/latest"><img src="https://img.shields.io/github/v/release/salihcimen/kite?label=download" alt="Latest release"></a>
+  <a href="https://github.com/salihcimen/kite/actions/workflows/ci.yml"><img src="https://github.com/salihcimen/kite/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6" alt="Windows 10 and 11">
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84" alt="Android 8.0 or newer">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+</p>
 
-![Kite desktop app](docs/images/desktop.png)
+<p align="center">
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#is-it-safe-to-use">Is it safe?</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="docs">Docs</a> ·
+  <a href="README.tr.md">Türkçe</a>
+</p>
 
-Kite has two parts: a small Windows app that runs next to the League client, and an Android app. The phone works on the same Wi-Fi or, through an encrypted relay, from anywhere.
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/images/en/match-found.webp" width="140" alt="Match found screen with Accept and Decline buttons"><br><sub>Match found</sub></td>
+    <td align="center"><img src="docs/images/en/champ-select.webp" width="140" alt="Champ select with an auto lock countdown that can be cancelled"><br><sub>Auto lock</sub></td>
+    <td align="center"><img src="docs/images/en/in-game.webp" width="140" alt="In-game scoreboard with dragon and baron timers"><br><sub>In game</sub></td>
+    <td align="center"><img src="docs/images/en/victory.webp" width="140" alt="Post-game screen with the result and LP change"><br><sub>After the game</sub></td>
+    <td align="center"><img src="docs/images/en/automation.webp" width="140" alt="Automation settings on the phone"><br><sub>Automation</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/images/en/desktop.webp" width="820" alt="Kite desktop app with auto accept, auto ban, auto pick, runes and summoner spells">
+</p>
+
+Kite has two parts: a small Windows app that runs next to the League client, and an Android app. On the same Wi-Fi the phone talks to the PC directly; anywhere else it goes through an encrypted relay. Both apps are free, open source and available in English and Turkish.
+
+## Getting started
+
+1. **On your PC**, download and run [**Kite-Setup.exe**](https://github.com/salihcimen/kite/releases/latest/download/Kite-Setup.exe). Kite starts in the system tray. If Windows Firewall asks, allow private networks.
+   > The installer isn't code-signed yet, so Windows SmartScreen may say "Windows protected your PC". Choose **More info → Run anyway**. Each release lists SHA-256 checksums if you want to verify the file.
+2. **On your phone**, download and install [**Kite.apk**](https://github.com/salihcimen/kite/releases/latest/download/Kite.apk). Android will ask you to allow installs from your browser or file manager.
+3. **Pair them:** tap **Scan QR code** in the phone app and scan the code in the desktop app. Allow notifications so match found alerts can reach you.
+
+That's it. The phone remembers the PC and reconnects by itself, at home or on mobile data.
+
+| | Requirement |
+|---|---|
+| PC | Windows 10 or 11 (64-bit), with the League of Legends client |
+| Phone | Android 8.0 or newer |
+| Network | Same Wi-Fi, or internet on both sides for the relay |
+
+**Updating:** the desktop app tells you when a new version is out. On the phone, install the new APK over the old one; your pairing and settings stay.
 
 ## Features
 
-- **Match found:** accept or decline from the phone, including from the lock screen notification.
-- **Champ select:** hover, ban, pick and lock in; role, pick order and champion swaps; runes and summoner spells.
-- **Automation** (runs on the PC, works with the phone off):
-  - auto accept
-  - auto ban from a list, one list for all roles or one per role
-  - auto pick for your assigned role, with a short delay you can cancel from the phone
-  - runes: the client's recommended page, or a page you build per champion
-  - summoner spells: recommended, or your own pair per role and for ARAM (Smite stays in the jungle pair)
-- **Lobby:** create a lobby, set role preferences, start and cancel the queue, custom games with bots.
-- **Chat:** lobby, champ select and post-game group chat. Private messages are not shown.
-- **In game:** scoreboard (KDA, CS, items), dragon and baron timers, tap-to-start timers for enemy summoner spells, reconnect.
-- **After the game:** result, KDA and LP change, plus a daily summary on the desktop.
+**On your phone**
+
+- **Match found:** a full-screen alert with Accept and Decline, also from the lock screen.
+- **Champ select:** hover, ban, pick and lock in; trade roles, pick order and champions; change runes and summoner spells.
+- **Lobby:** choose a queue, set your roles, start or cancel matchmaking, play custom games with bots.
+- **Chat:** lobby, champ select and post-game group chat. Private messages are never shown.
+- **In game:** live scoreboard with items, dragon and baron timers, and enemy summoner spell timers you start with a tap. If you drop out of a game, reconnect from the phone.
+- **After the game:** result, KDA and LP change, plus your record for the day.
+- **Profile:** rank, recent games and match details.
+- **Launch League** from the phone when the client is closed.
+
+**On your PC** (runs even when your phone is off)
+
+- **Auto accept** for every match found.
+- **Auto ban** from your list, one list for all roles or one per role. Champions a teammate wants to play are skipped.
+- **Auto pick** for your assigned role, after a short delay so you can cancel it from the phone or pick yourself.
+- **Runes:** the client's recommended page, or your own page per champion. Your other pages are left alone.
+- **Summoner spells:** recommended, or your own pair for each role and for ARAM.
+- **Daily summary** of wins, losses and LP.
+
+Every automation is off until you turn it on.
 
 ## How it works
 
-The League client only accepts connections from the same computer (`127.0.0.1`). The desktop app is the bridge between that local API and your phone.
+The League client accepts connections only from the same computer. The desktop app connects to it on `127.0.0.1` and acts as the bridge to your phone.
 
 ```mermaid
 flowchart LR
@@ -52,69 +100,74 @@ flowchart LR
   relay -.-> desktop
 ```
 
-- **Pairing:** scan the QR code on the desktop with the phone. The QR code holds a random 256-bit key; every message after that is encrypted with it (AES-256-GCM), on the local network and through the relay.
-- **Relay:** forwards encrypted messages when the phone and the PC are on different networks. It can't read them and stores nothing. It's optional, and you can [host your own](services/relay).
-- **Images:** champion and item images load from [CommunityDragon](https://communitydragon.org).
+- **Pairing:** the QR code carries a random 256-bit key. From then on every message is encrypted with AES-256-GCM, on the local network and through the relay.
+- **Relay:** passes encrypted messages between the phone and the PC when they're on different networks. It can't read them and stores nothing. You can turn it off or [run your own](services/relay).
+- **Limited access:** the phone can only reach the client features Kite needs ([list](docs/lcu-endpoints.md)). The store, loot, friends and account settings are blocked, even for a paired phone.
 
-## Getting started
+The [docs](docs) cover the [architecture](docs/architecture.md) and the [protocol](docs/protocol.md) in more detail.
 
-1. **PC:** download `Kite-Setup-x.y.z.exe` from [Releases](https://github.com/salihcimen/kite/releases) and install it. It lives in the system tray. If Windows Firewall asks, allow private networks. The installer isn't code-signed, so SmartScreen may show "Windows protected your PC": choose **More info → Run anyway**.
-2. **Phone:** install `Kite-x.y.z.apk` from the same page (you'll need to allow installs from unknown sources).
-3. **Pair:** tap **Scan QR code** on the phone and scan the code shown on the desktop. Allow notifications to get match found alerts.
+## Is it safe to use?
 
-Windows 10/11 and Android 8.0 or newer are required. Both apps are in English and Turkish. Something not working? See [troubleshooting](docs/troubleshooting.md).
+**For your account:** nobody can promise that. Kite isn't endorsed by or registered with Riot Games, and Riot describes the client's local API as not officially supported for third-party apps. Tools built on that API are common, but Riot can change its rules or the API at any time. Use Kite at your own risk.
 
-## Safety and privacy
+What Kite does to stay on the right side of [Riot's developer policies](https://developer.riotgames.com/policies/general):
 
-- Kite only uses the client's local API (LCU) and Riot's read-only [Live Client Data API](https://developer.riotgames.com/docs/lol#game-client-api) during games. It doesn't read game memory, inject anything or touch the game process.
-- The phone can only reach the client endpoints Kite needs ([list](packages/bridge/src/lcu-allow.js)). Store, loot and account settings are blocked even if someone gets hold of your pairing.
-- **Is it safe for my account?** Nobody can promise that. Kite isn't registered with or approved by Riot, and Riot says the League Client API is "not officially supported for use with third party applications". Tools built on it are common, but Riot can change its rules or the API at any time. Use Kite at your own risk.
-- **How it lines up with [Riot's developer policies](https://developer.riotgames.com/policies/general):** Kite only uses the local client API and the official read-only [Live Client Data API](https://developer.riotgames.com/docs/lol#game-client-api), never touches the game process, and shows nothing the client doesn't already show you (no hidden players, no MMR). The policies don't mention auto accept, auto ban or auto pick, but they do say products "should not remove game decisions". That's why the automation is off by default, acts only on lists you set up yourself, and gives you a few seconds to cancel. Riot's League policy also names enemy cooldown tracking as an example of an unfair edge; the enemy summoner spell timers in Kite are manual (you tap when you see a spell used), but if you want to stay well clear of that line, don't use them.
-- Kite connects to: your League client, CommunityDragon (images), Meraki Analytics (which roles each champion is played in, for the champion picker) GitHub (the desktop app checks once per start whether a newer release exists) and, if you leave it on, the relay. It doesn't send your account data anywhere.
+- It uses only the client's local API and Riot's official, read-only [Live Client Data API](https://developer.riotgames.com/docs/lol#game-client-api). It never reads game memory, injects code or touches the game process.
+- It shows nothing the client doesn't already show you: no hidden players, no MMR, no enemy cooldowns read from the game.
+- The policies say products "should not remove game decisions". That's why every automation is off by default, works from lists you set up, and auto pick waits a few seconds so you can cancel or choose yourself.
+- Riot's policies name tracking enemy cooldowns as an unfair edge. Kite's enemy summoner spell timers only start when you tap them; if you want to stay well clear, simply don't use them.
 
-More detail on the encryption and what the relay sees is in [SECURITY.md](SECURITY.md).
+**For your PC and data:** Kite installs for your user only and doesn't need admin rights. It talks to your League client, [CommunityDragon](https://communitydragon.org) for images, Meraki Analytics for champion role data, GitHub once per start to check for updates, and, if you leave it on, the relay. It has no accounts, ads or analytics; what it reads from the client only goes to your own phone. See [SECURITY.md](SECURITY.md) for details and for reporting a vulnerability.
 
 ## FAQ
 
-**Does it work with Vanguard?** Yes. Kite talks to the client's local API and never interacts with the game process.
+**Does it work with Vanguard?**
+Yes. Kite only talks to the client's local API and never interacts with the game process.
 
-**Do the phone and PC need to be on the same Wi-Fi?** No. On the same network they talk directly; elsewhere they use the relay. The phone switches between the two by itself.
+**Do the phone and PC need to be on the same Wi-Fi?**
+No. On the same network they connect directly; elsewhere they use the relay. The phone switches between the two on its own.
 
-**What if the relay is down or blocked?** The local connection keeps working. Some internet providers block `workers.dev` addresses; in that case either use the same Wi-Fi or [host the relay](services/relay) on your own domain.
+**The phone can't connect over mobile data.**
+Some internet providers block `workers.dev` addresses, which the default relay uses. Try another network to check. If that's the cause, use the same Wi-Fi or [host the relay](services/relay) on your own domain. More fixes are in [troubleshooting](docs/troubleshooting.md).
 
-**What happens when the PC sleeps?** The desktop app sleeps with it and the phone shows the PC as offline. Kite can't wake the PC.
+**Will match found alerts arrive when the phone is locked?**
+Yes. Kite keeps a background connection with a small notification. If alerts arrive late, turn off battery optimization for Kite.
 
-**What happens when the phone sleeps?** Kite keeps a background connection with a notification, so match found alerts still arrive.
+**What happens when the PC goes to sleep?**
+The desktop app sleeps with it and the phone shows the PC as offline. Kite can't wake the PC.
 
-**Can I connect without the QR code?** Yes, with the 6-digit code shown on the desktop ("Connect with a code"). This only works on the same network and isn't encrypted, so prefer the QR code.
+**Can I connect without the QR code?**
+Yes. Tap **Connect with a code** on the phone and enter the 6-digit code from the desktop app. This only works on the same network and isn't encrypted, so the QR code is the better choice. You can turn code connections off in the desktop settings.
 
-**iPhone?** Not at the moment.
+**iPhone or Mac?**
+Not yet. Both are on the [roadmap](docs/roadmap.md), and help is welcome.
+
+**Does it cost anything?**
+No. Kite is free and MIT licensed.
 
 ## Development
 
-You need Node.js 20+, and for the Android app JDK 17 and the Android SDK.
+You'll need Node.js 20 or newer, and for the Android app JDK 17 and the Android SDK. You don't need League of Legends: the desktop app has a simulated client that goes through lobby, queue, champ select and a whole game.
 
 ```sh
 npm run setup          # install dependencies
+npm run desktop:mock   # desktop app with the simulated client
 npm test               # bridge tests
 npm run lint           # ESLint
-npm run desktop:mock   # desktop app with a simulated League client
 ```
 
-The simulated client lets you go through lobby, queue, ready check, champ select and a game without running League.
-
-| Folder | |
+| Folder | Contents |
 |---|---|
 | [`apps/desktop`](apps/desktop) | Windows app (Electron) |
 | [`apps/mobile`](apps/mobile) | Android app (Kotlin, Jetpack Compose) |
-| [`packages/bridge`](packages/bridge) | Talks to the League client, serves the phone |
+| [`packages/bridge`](packages/bridge) | Connects to the League client and serves the phone; can also run without the desktop app |
 | [`services/relay`](services/relay) | Optional relay (Cloudflare Worker) |
-| [`docs`](docs) | Architecture, protocol, LCU endpoints, development guide |
+| [`docs`](docs) | Architecture, protocol, client endpoints, development guide, troubleshooting |
 
-Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and use [Discussions](https://github.com/salihcimen/kite/discussions) for questions and ideas or [Issues](https://github.com/salihcimen/kite/issues) for bugs.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
 Kite isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.

@@ -182,7 +182,7 @@ fun ReadyCheckScreen(st: LcuState) {
                                     3 -> t("Kuyruğa geri dönülüyor", "Returning to queue")
                                     2 -> t("Şampiyon seçimine geçiliyor", "Moving to champ select")
                                     1 -> t("Diğer oyuncular bekleniyor", "Waiting for other players")
-                                    else -> queue + " · " + (st.gameflow?.map?.name?.ifBlank { null } ?: "5v5")
+                                    else -> queue + " · " + (st.gameflow?.mapName?.ifBlank { null } ?: "5v5")
                                 },
                                 style = body(13.sp, RC.Grey1, spacing = 1.sp), textAlign = TextAlign.Center,
                             )

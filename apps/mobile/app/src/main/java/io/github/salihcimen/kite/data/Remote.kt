@@ -77,6 +77,10 @@ object Remote {
     private val _results = MutableSharedFlow<GameRecord>(extraBufferCapacity = 4)
     val results: SharedFlow<GameRecord> = _results
 
+    /** True from the start of a game until its result arrives, so the post-game screen never shows the previous game */
+    private val _resultPending = MutableStateFlow(false)
+    val resultPending: StateFlow<Boolean> = _resultPending
+
     @Volatile private var endpoint: Endpoint? = null
     private var socket: WebSocket? = null
     private var reconnectJob: Job? = null
@@ -303,7 +307,7 @@ object Remote {
                 val rec = o["value"]?.let { runCatching { json.decodeFromJsonElement(GameRecord.serializer(), it) }.getOrNull() }
                 val today = o["today"]?.let { runCatching { json.decodeFromJsonElement(Today.serializer(), it) }.getOrNull() }
                 if (today != null) _settings.update { it.copy(today = today) }
-                if (rec != null) _results.tryEmit(rec)
+                if (rec != null) { _resultPending.value = false; _results.tryEmit(rec) }
             }
         }
     }
@@ -316,7 +320,11 @@ object Remote {
         val now = SystemClock.elapsedRealtime()
         return when (key) {
             "lcu" -> s.copy(lcu = (v as? kotlinx.serialization.json.JsonPrimitive)?.booleanOrNull ?: false)
-            "phase" -> s.copy(phase = (v as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull ?: "None")
+            "phase" -> {
+                val p = (v as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull ?: "None"
+                if (p == "GameStart" || p == "InProgress") _resultPending.value = true
+                s.copy(phase = p)
+            }
             "readyCheck" -> s.copy(readyCheck = dec(v), readyCheckAt = now)
             "search" -> s.copy(search = dec(v), searchAt = now)
             "session" -> s.copy(session = dec(v), sessionAt = now)

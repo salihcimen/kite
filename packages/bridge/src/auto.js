@@ -109,7 +109,7 @@ class AutoPilot {
   /** Toast on the desktop app and phones. `en` is the English text; clients pick by their language. */
   notice(text, kind = 'info', en = text) {
     if (text && typeof text === 'object') { en = text.en; text = text.tr; } // { tr, en } from _applyPage
-    console.log('ℹ ' + text);
+    console.log('ℹ ' + en);
     this.b.broadcast({ t: 'notice', kind, text, en });
   }
 

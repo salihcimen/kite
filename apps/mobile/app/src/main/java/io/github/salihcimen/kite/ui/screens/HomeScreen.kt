@@ -420,7 +420,7 @@ private fun LobbyView(st: LcuState, searching: Boolean) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(16.dp))
         Text(Queues.name(qid, st.gameflow?.gameData?.queue?.description ?: "").uppercase(), style = display(22.sp, spacing = 3.sp), textAlign = TextAlign.Center)
-        Text(st.gameflow?.map?.name?.takeIf { it.isNotBlank() } ?: t("Sihirdar Vadisi", "Summoner's Rift"), style = body(13.sp, RC.Grey1))
+        Text(st.gameflow?.mapName?.takeIf { it.isNotBlank() } ?: t("Sihirdar Vadisi", "Summoner's Rift"), style = body(13.sp, RC.Grey1))
         Spacer(Modifier.height(10.dp))
         // lobby members
         if (lobby != null && lobby.members.isNotEmpty()) {
@@ -541,7 +541,7 @@ private fun InGame(st: LcuState) {
         Spacer(Modifier.height(8.dp))
         val champ = myChampion(st)
         Text(io.github.salihcimen.kite.data.Champions.name(champ).uppercase().ifBlank { t("OYUNDASIN", "YOU'RE IN GAME") }, style = display(40.sp, spacing = 4.sp), textAlign = TextAlign.Center)
-        Text(Queues.name(st.gameflow?.gameData?.queue?.id ?: 0, st.gameflow?.gameData?.queue?.description ?: "") + " · " + (st.gameflow?.map?.name ?: ""), style = body(14.sp, RC.Gold2))
+        Text(Queues.name(st.gameflow?.gameData?.queue?.id ?: 0, st.gameflow?.gameData?.queue?.description ?: "") + " · " + (st.gameflow?.mapName ?: ""), style = body(14.sp, RC.Gold2))
         Spacer(Modifier.height(16.dp))
         if (st.phase == "Reconnect") {
             Text(t("Oyunla bağlantın koptu.", "You were disconnected from the game."), style = body(13.sp), textAlign = TextAlign.Center)
@@ -558,9 +558,10 @@ private fun InGame(st: LcuState) {
 private fun PostGame(st: LcuState) {
     val settings by Remote.settings.collectAsState()
     val today = settings.today
-    val last = today?.games?.firstOrNull()?.takeIf { System.currentTimeMillis() - it.t < 20 * 60_000 }
+    val pending by Remote.resultPending.collectAsState()
+    val last = if (pending || today == null) null else today.games.firstOrNull()?.takeIf { System.currentTimeMillis() - it.t < 20 * 60_000 }
     Column(Modifier.fillMaxSize().padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Bottom) {
-        if (last != null) {
+        if (last != null && today != null) {
             Text(if (last.remake) t("YENİDEN OYNANACAK", "REMAKE") else if (last.win) t("ZAFER", "VICTORY") else t("BOZGUN", "DEFEAT"),
                 style = display(44.sp, color = if (last.remake) RC.Grey1 else if (last.win) Color(0xFF0ACBE6) else RC.Red, spacing = 6.sp))
             Spacer(Modifier.height(6.dp))

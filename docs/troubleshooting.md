@@ -16,7 +16,7 @@
 
 **Match found notifications are late or missing.** Allow notifications for Kite and turn off battery optimization for it (Settings → Apps → Kite → Battery → Unrestricted). Some phone makers stop background apps aggressively; see [dontkillmyapp.com](https://dontkillmyapp.com).
 
-**Auto pick or auto ban did nothing.** It only acts on champions in your list that are still available, and only when it's your turn. If you pick by hand during the short delay, it stays out of the way.
+**Auto pick or auto ban did nothing.** It picks from the champions in your list that are still available, and only acts when it's your turn. If you pick by hand during the short delay, it stays out of the way.
 
 **Rune page limit.** Kite writes to a page named `Kite: <champion>`. If all your pages are taken, rename one to start with `Kite: ` and Kite will reuse it.
 

@@ -90,10 +90,22 @@ data class GameData(
 )
 
 @Serializable
-data class MapInfo(val name: String = "", val gameMode: String = "")
+data class MapInfo(val id: Int = 0, val name: String = "", val gameMode: String = "")
 
 @Serializable
-data class GameflowSession(val gameData: GameData = GameData(), val map: MapInfo? = null)
+data class GameflowSession(val gameData: GameData = GameData(), val map: MapInfo? = null) {
+    /** Map name in the app's language for the common maps, otherwise the client's own name */
+    val mapName: String get() {
+        val id = map?.id ?: 0
+        val mode = gameData.queue.gameMode.ifBlank { map?.gameMode.orEmpty() }
+        return when {
+            id == 11 || id == 0 && mode in setOf("CLASSIC", "SWIFTPLAY", "URF") -> t("Sihirdar Vadisi", "Summoner's Rift")
+            id == 12 || id == 0 && mode in setOf("ARAM", "KIWI") -> t("Sonsuz Uçurum", "Howling Abyss")
+            id == 30 || mode == "CHERRY" -> "Arena"
+            else -> map?.name.orEmpty()
+        }
+    }
+}
 
 // ------------------------------------------------------------------ champ select
 

@@ -1,6 +1,6 @@
 {
   "name": "kite-bridge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "PC köprüsü: LoL istemcisini (LCU) telefondaki Kite uygulamasına bağlar",
   "main": "src/index.js",
   "private": true,

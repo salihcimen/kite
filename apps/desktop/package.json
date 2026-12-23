@@ -1,7 +1,7 @@
 {
   "name": "kite-desktop",
   "productName": "Kite",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Kite masaüstü uygulaması: LoL istemcisini telefondan yönet",
   "main": "main.js",
   "private": true,

@@ -25,8 +25,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // CI sets these from the release tag (v1.2.3 -> 1.2.3 / 10203)
-        versionName = System.getenv("KITE_VERSION") ?: "1.0.0"
-        versionCode = System.getenv("KITE_VERSION_CODE")?.toInt() ?: 1
+        versionName = System.getenv("KITE_VERSION") ?: "1.1.0"
+        versionCode = System.getenv("KITE_VERSION_CODE")?.toInt() ?: 10100
     }
 
     signingConfigs {
