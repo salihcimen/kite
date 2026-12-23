@@ -26,6 +26,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - New logo and icons.
 - Smaller Android app (about 2.5 MB, was 21 MB).
 - The bridge only starts PowerShell to look for League every 30 seconds while League is closed.
+- Desktop app updated to Electron 45.
 
 ### Removed
 - Auto accept delay setting.
