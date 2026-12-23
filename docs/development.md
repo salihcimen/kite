@@ -37,7 +37,7 @@ See [packages/bridge/README.md](../packages/bridge/README.md) for the headless m
 
 ## Phone app
 
-Open `apps/mobile` in Android Studio, or:
+Open `apps/mobile` in Android Studio, or build from the command line. Gradle needs to know where the Android SDK is: Android Studio writes it to `local.properties` the first time you open the project; otherwise set `ANDROID_HOME` (on Windows usually `%LOCALAPPDATA%\Android\Sdk`).
 
 ```sh
 cd apps/mobile
@@ -45,7 +45,7 @@ cd apps/mobile
 ./gradlew testDebugUnitTest
 ```
 
-Install the debug APK on a phone or emulator on the same network as the PC running `npm run desktop:mock`, then scan the QR code. On an emulator, scanning is awkward; use **Connect with a code** with the PC's LAN address and the 6-digit code from the desktop window.
+Install the debug APK on a phone or emulator on the same network as the PC running `npm run desktop:mock`, then scan the QR code. On an emulator, scanning is awkward; use **Connect with a code** with `10.0.2.2` (the emulator's address for your PC) and the 6-digit code from the desktop window.
 
 ## Relay
 
