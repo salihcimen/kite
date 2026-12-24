@@ -5,8 +5,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ## [Unreleased]
 
 ### Changed
-- Phone app built with Kotlin 2.4.20, Android Gradle Plugin 9.5 and Gradle 9.6; compiled against Android API 37.1 (target stays 36).
-- Updated okhttp 5.5, Compose BOM 2026.12, core-ktx 1.20, kotlinx-serialization 1.13, kotlinx-coroutines 1.11, and ws 8.23.4 in the bridge.
+- Phone app built with Kotlin 2.4.20, Android Gradle Plugin 9.5 and Gradle 9.9; compiled against Android API 37.1 (target stays 36).
+- Updated okhttp 5.5, Compose BOM 2026.12, core-ktx 1.20, kotlinx-serialization 1.13, kotlinx-coroutines 1.11, Coil 3.7, and ws 8.23.4 in the bridge.
 
 ## [1.1.0] - 2026-12-23
 

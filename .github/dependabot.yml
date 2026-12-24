@@ -18,10 +18,13 @@ updates:
     groups:
       androidx:
         patterns: ["androidx.*"]
+      coil:
+        patterns: ["io.coil-kt.coil3:*"]
     ignore:
       # CodeQL can't analyze Kotlin 2.4.30 or newer yet; remove once it can.
+      # 2.4.21 is missing compose-group-mapping, which release builds need.
       - dependency-name: "org.jetbrains.kotlin*"
-        versions: [">= 2.4.30"]
+        versions: ["2.4.21", ">= 2.4.30"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
