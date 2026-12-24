@@ -127,7 +127,7 @@ object LolFx {
                         runCatching {
                             Remote.http.newCall(Request.Builder().url("$base/fe/$path").build()).execute().use { r ->
                                 if (!r.isSuccessful) return@use
-                                val bytes = r.body?.bytes() ?: return@use
+                                val bytes = r.body.bytes()
                                 if (bytes.size < 64) return@use
                                 val tmp = File(dir, file(path).name + ".tmp")
                                 tmp.writeBytes(bytes)

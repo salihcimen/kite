@@ -197,7 +197,7 @@ private object ProfileData {
         icons?.let { return it }
         val url = Remote.url("/api/icons") ?: return emptyMap<Int, String>() to emptyMap()
         val txt = withContext(Dispatchers.IO) {
-            runCatching { Remote.http.newCall(Request.Builder().url(url).build()).execute().use { if (it.isSuccessful) it.body?.string() else null } }.getOrNull()
+            runCatching { Remote.http.newCall(Request.Builder().url(url).build()).execute().use { if (it.isSuccessful) it.body.string() else null } }.getOrNull()
         } ?: return emptyMap<Int, String>() to emptyMap()
         val j = runCatching { Remote.json.parseToJsonElement(txt) }.getOrNull()
         fun m(k: String) = (j.o(k) as? JsonObject)?.mapNotNull { (id, v) -> id.toIntOrNull()?.let { it to v.jsonPrimitive.content } }?.toMap() ?: emptyMap()

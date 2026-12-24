@@ -169,7 +169,7 @@ object Remote {
                 .newCall(req).execute().use { r ->
                     if (r.code == 401) error(t("PIN hatalı", "Wrong PIN"))
                     if (!r.isSuccessful) error(t("Köprü yanıt vermedi (${r.code})", "The desktop app didn't respond (${r.code})"))
-                    val o = json.parseToJsonElement(r.body!!.string()).jsonObject
+                    val o = json.parseToJsonElement(r.body.string()).jsonObject
                     o["name"]?.jsonPrimitive?.contentOrNull ?: ep.host
                 }
         }
@@ -349,7 +349,7 @@ object Remote {
                 val rb = body?.toRequestBody(JSON_TYPE) ?: if (method == "POST" || method == "PUT" || method == "PATCH") ByteArray(0).toRequestBody(null) else null
                 val req = Request.Builder().url("${ep.base}/lcu$path").method(method, rb).build()
                 http.newCall(req).execute().use { r ->
-                    val txt = r.body?.string().orEmpty()
+                    val txt = r.body.string()
                     if (!r.isSuccessful) error(extractError(txt) ?: t("İstemci hatası (${r.code})", "Client error (${r.code})"))
                     txt
                 }
@@ -436,7 +436,7 @@ object Remote {
             runCatching {
                 val body = buildJsonObject { put("auto", jsonFull.encodeToJsonElement(AutoConfig.serializer(), cfg)) }.toString()
                 http.newCall(Request.Builder().url("${ep.base}/api/settings").post(body.toRequestBody(JSON_TYPE)).build()).execute().use { r ->
-                    if (r.isSuccessful) r.body?.string()?.let { txt -> _settings.value = json.decodeFromString(BridgeSettings.serializer(), txt) }
+                    if (r.isSuccessful) r.body.string().let { txt -> _settings.value = json.decodeFromString(BridgeSettings.serializer(), txt) }
                 }
             }.onFailure { _toasts.tryEmit(t("Ayar kaydedilemedi", "Could not save the setting")) }
         }
@@ -459,7 +459,7 @@ object Remote {
         runCatching {
             http.newCall(Request.Builder().url("${ep.base}$path").build()).execute().use { r ->
                 if (!r.isSuccessful) error("HTTP ${r.code}")
-                r.body?.string().orEmpty()
+                r.body.string()
             }
         }
     }
@@ -469,7 +469,7 @@ object Remote {
         val ep = endpoint ?: return@withContext Result.failure(IllegalStateException(t("Bağlı değil", "Not connected")))
         runCatching {
             http.newCall(Request.Builder().url("${ep.base}/api/launch").post(ByteArray(0).toRequestBody(null)).build()).execute().use { r ->
-                if (!r.isSuccessful) error(extractError(r.body?.string().orEmpty()) ?: t("Başlatılamadı", "Couldn't start"))
+                if (!r.isSuccessful) error(extractError(r.body.string()) ?: t("Başlatılamadı", "Couldn't start"))
             }
         }
     }

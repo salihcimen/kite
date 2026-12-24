@@ -116,7 +116,7 @@ object Champions {
             runCatching {
                 Remote.http.newCall(Request.Builder().url(url).build()).execute().use { r ->
                     if (!r.isSuccessful) return@use
-                    val txt = r.body!!.string()
+                    val txt = r.body.string()
                     publish(parse(txt))
                     cacheFile.writeText(txt)
                 }
